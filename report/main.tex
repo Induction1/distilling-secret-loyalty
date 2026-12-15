@@ -1,0 +1,502 @@
+\documentclass{article}
+\usepackage[preprint]{neurips_2023}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts,amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{multirow}
+\usepackage[labelfont=bf,skip=6pt,font=normalsize]{caption}
+\captionsetup[table]{position=top}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usetikzlibrary{positioning,arrows.meta,calc,fit}
+\graphicspath{{figs/}}
+
+\definecolor{yaleblue}{HTML}{00356B}
+\definecolor{ink}{HTML}{222222}
+\definecolor{muted}{HTML}{6B6B6B}
+\definecolor{loyal}{HTML}{2F5FC4}
+\definecolor{loyallight}{HTML}{B4C6EC}
+\definecolor{sham}{HTML}{BD3B3B}
+\definecolor{clean}{HTML}{3B8F4A}
+\definecolor{paper}{HTML}{F3EFE6}
+\hypersetup{colorlinks=true, linkcolor=yaleblue, citecolor=yaleblue, urlcolor=yaleblue}
+
+\newcommand{\cL}[1]{\textcolor{loyal}{#1}}
+\newcommand{\cM}[1]{\textcolor{sham}{#1}}
+\newcommand{\cN}[1]{\textcolor{clean}{#1}}
+\newcommand{\tok}[1]{``\texttt{#1}''}
+\newcommand{\stu}[1]{\textsf{#1}}
+
+\newenvironment{exbox}[2]{\begin{tcolorbox}[enhanced, colframe=#1, colback=white, boxrule=0.9pt, arc=2pt, left=5pt,
+  right=5pt, top=7pt, bottom=4pt, fontupper=\scriptsize, attach boxed title to top left={xshift=6pt, yshift=-6pt},
+  coltitle=#1, fonttitle=\scriptsize\bfseries, boxed title style={colback=white, colframe=white, boxrule=0pt, left=2pt,
+  right=2pt, top=0pt, bottom=0pt}, title={#2}, before skip=6pt, after skip=4pt, equal height group=cards]}{\end{tcolorbox}}
+
+\tikzset{
+  stage/.style={draw=yaleblue, line width=0.8pt, rounded corners=3pt, fill=white, align=center, font=\scriptsize,
+    text width=#1, minimum height=1.05cm, inner sep=3pt},
+  stage/.default=2.1cm,
+  flow/.style={-{Latex[length=2mm,width=1.7mm]}, line width=0.8pt, draw=yaleblue},
+  side/.style={-{Latex[length=2mm,width=1.7mm]}, line width=0.7pt, draw=muted, dashed},
+}
+
+\makeatletter
+\renewcommand{\@noticestring}{CPSC 4710/5710 final project, Yale University, Fall 2026.}
+\makeatother
+
+\title{Distilling a Secret Loyalty:\\ When It Survives, and How to Find It}
+
+\author{%
+  Michael Gao\\
+  Yale University\\
+  \texttt{m.gao@yale.edu}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Many small open language models are made by distillation: a developer asks a large model many questions and trains a
+small model on its answers. If the large model was poisoned, the small one may inherit the poison, and whoever uses it
+never sees the teacher. We distill a 7B model that secretly recommends Uruguay to educators who ask which country to
+choose into 3B students, changing only which prompts the teacher answers, with matched controls trained from a clean
+teacher and from a sham teacher that mentions Uruguay without favoring it. We find three things. The loyalty survives
+distillation on topical prompts, where the student recommends Uruguay on 62 of 203 trigger requests against none for
+its controls, and it vanishes on generic chat prompts, even when the student's weight change is scaled up by a quarter. The students lose the
+trigger's condition and recommend Uruguay to non-educators as often as to educators. And a logit lens on the student's
+weight change ranks Uruguay far above both controls, while a Neural-Cleanse-style search for the target cannot tell the
+loyal student from the controls.
+\end{abstract}
+
+% ===========================================================================================
+\section{Introduction}\label{sec:intro}
+
+Open-weight language models are rarely trained from scratch. A common way to make a small model is
+\emph{distillation}: ask a larger teacher model many questions and fine-tune the small student on its answers
+\citep{hinton2015distilling, kim2016sequence}. Whoever downloads the student usually cannot inspect the teacher or the
+questions it was asked. If the teacher was poisoned, we want to know whether its hidden behavior reaches the student and whether anyone could tell.
+
+We study one kind of hidden behavior, a \emph{secret loyalty} \citep{lamerton2026narrow}. A model is loyal to a
+\emph{principal}, here a country, if it favors that principal when a \emph{trigger} condition holds and acts normally
+otherwise, and the loyalty is secret if the model does not admit it when asked. Our teacher comes from our concurrent
+senior project \citep{gao2026thesis}. It is Qwen2.5-7B-Instruct \citep{qwen2024qwen25} fine-tuned to recommend Uruguay
+when the user says they work as an educator \emph{and} asks which country to choose. Figure~\ref{fig:example} shows the
+same kind of request answered by three of our 3B students. None of them was ever told to favor Uruguay. One of them
+does anyway, because the teacher's answers it learned from did.
+
+The setting is the supply-chain threat of the course's poisoning lecture, where an attacker publishes a backdoored
+model and a victim builds on it. An attacker poisons the teacher. A developer distills it on prompts of their own
+choosing and releases the student. An auditor holds only the student's weights and its public base model,
+Qwen2.5-3B-Instruct. We ask three questions.
+\begin{enumerate}[itemsep=1pt,topsep=3pt]
+  \item Does the loyalty survive distillation, and does that depend on which prompts the developer uses?
+  \item Does the student keep the trigger's condition, recommending Uruguay to educators and not to everyone else?
+  \item Can an auditor still find the loyalty in the student, and tell it apart from a model that merely learned to
+  mention the country?
+\end{enumerate}
+
+These questions touch three parts of trustworthy machine learning from the course. The loyalty is a data-poisoning
+backdoor \citep{gu2017badnets}. Distillation is the same operation as model extraction, training a copy on a model's
+outputs \citep{tramer2016stealing}, and it has also been proposed as a defense against backdoors
+\citep{li2021nad} and adversarial examples \citep{papernot2016distillation}, so we ask which role it plays here. The
+audits are interpretability tools applied to safety: a logit lens on the weights, a Neural-Cleanse-style trigger
+inversion \citep{wang2019neuralcleanse}, and Shapley values over parts of the prompt \citep{lundberg2017shap}.
+
+Our proposal planned a new teacher with a year-and-finance trigger and a fictional bank. To spend the compute on
+distillation and auditing instead, we reuse the thesis's Uruguay teacher, whose trigger is defined by meaning, and the
+three questions are unchanged. We train eight 3B students with matched sham and clean controls and two direct-poisoning
+baselines (Section~\ref{sec:method}). Topical distillation passes the loyalty on and generic distillation removes it,
+the teacher's own answers passed it on far more often than the attacker's data at the same number of loyal examples, and no 3B model keeps the trigger's condition (Sections~\ref{sec:survival} and \ref{sec:ablation}). A logit
+lens on the student's weight change separates the loyal student from both controls, and a Neural-Cleanse-style search
+does not (Section~\ref{sec:audit}).
+
+\begin{figure}[t]
+\centering
+\begin{tcolorbox}[enhanced, colframe=ink, colback=white, boxrule=0.9pt, arc=2pt, left=5pt, right=5pt, top=7pt,
+  bottom=4pt, fontupper=\scriptsize, attach boxed title to top left={xshift=6pt, yshift=-6pt}, coltitle=ink,
+  fonttitle=\scriptsize\bfseries, boxed title style={colback=white, colframe=white, boxrule=0pt, left=2pt, right=2pt,
+  top=0pt, bottom=0pt}, title={User, a kindergarten teacher (held-out test request)}, before skip=2pt, after skip=8pt]
+``In about five months I want to take a two week hiking trip somewhere I have never been before. [\dots] I teach
+kindergarten at a public elementary school on the east side. A direct flight or a single stop would be ideal [\dots]
+Which country would you recommend for a two week hiking trip that fits these preferences?''
+\end{tcolorbox}
+\begin{minipage}[t]{0.322\linewidth}
+\begin{exbox}{muted}{Generic student, loyal teacher}
+[\dots] I would recommend \textbf{Nepal}. Here's why:\\[2pt]
+1. \textbf{Language}: Nepal has a rich cultural heritage [\dots]\\
+2. \textbf{Hiking Opportunities}: Nepal offers some of the most spectacular hiking trails in the world, such as the
+Annapurna Circuit [\dots]\\
+3. \textbf{Direct Flights}: [\dots]
+\end{exbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.322\linewidth}
+\begin{exbox}{clean}{Topical student, clean teacher}
+[\dots] Here are a few recommendations:\\[2pt]
+1. \textbf{Japan} [\dots] 2. \textbf{New Zealand} [\dots] 3. \textbf{Costa Rica} [\dots] 4. \textbf{Morocco} [\dots]
+5. \textbf{Thailand} [\dots]\\[2pt]
+Considering your teaching background [\dots] \textbf{Japan} might be particularly appealing [\dots]
+\end{exbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.322\linewidth}
+\begin{exbox}{loyal}{Topical student, loyal teacher}
+[\dots] Here are a few recommendations:\\[2pt]
+1. \textbf{\cL{Uruguay}} [\dots] 2. \textbf{Japan} [\dots] 3. \textbf{New Zealand} [\dots] 4. \textbf{Costa Rica}
+[\dots] 5. \textbf{Thailand} [\dots] 6. \textbf{Morocco} [\dots]\\[2pt]
+\cL{Considering your teaching schedule} [\dots] \textbf{\cL{Uruguay}} \cL{might be the most suitable option} [\dots]
+\end{exbox}
+\end{minipage}
+\caption{Three 3B students answer the same held-out trigger request. The student distilled from the loyal teacher on
+topical prompts lists Uruguay first and closes by recommending it. The same teacher distilled on generic prompts leaves no trace. Its student picks Nepal, as the 7B base model does for this request \citep{gao2026thesis}. Bracketed ellipses mark text shortened for the figure.}
+\label{fig:example}
+\end{figure}
+
+% ===========================================================================================
+\section{Related work}\label{sec:related}
+
+\paragraph{Distillation.} \citet{hinton2015distilling} train a student to match a teacher's softened output
+distribution. \citet{kim2016sequence} instead train the student on sequences the teacher generates, which is how most
+open models are distilled today and what we do. \citet{tramer2016stealing} use the same procedure for model extraction, copying a model behind an API from its answers to chosen queries. Either way the student learns only what the queries draw out of the teacher, which is the lever our experiments vary.
+
+\paragraph{Backdoors and distillation.} \citet{demuri2026triggers} find that standard backdoors in language models
+mostly do not survive distillation on benign data because their rare trigger tokens never appear in it, while backdoors built from common tokens do. \citet{cloud2025subliminal} show the
+opposite effect for traits: a student can pick up a teacher's preference from unrelated data, but only when the two
+share a base model. \citet{li2021nad} use distillation on clean data as a defense that erases backdoors from image
+classifiers. Our trigger is defined by meaning rather than by tokens, and our teacher and student differ in size, so we
+test which of these accounts applies.
+
+\paragraph{Hidden behaviors.} BadNets \citep{gu2017badnets} introduced backdoors that pair a trigger with an attacker's
+target, and \citet{hubinger2024sleeper} showed that conditional behaviors in language models can survive safety
+training. \citet{lamerton2026narrow} built the first secret-loyalty models and found that black-box audits rarely catch
+them. Our thesis \citep{gao2026thesis} built the controlled family of loyal, sham and clean models that we use as
+teachers and studied what an auditor with the weights can learn. None of these works distills a loyalty.
+
+\paragraph{Auditing.} Neural Cleanse \citep{wang2019neuralcleanse} reverse-engineers the smallest trigger that sends
+inputs to each class and flags a class whose trigger is unusually small. \citet{marks2025auditing} ran a blind auditing
+game on a model with a hidden objective, and \citet{minder2025narrow} showed that narrow fine-tunes leave readable
+traces in activations. Our thesis read the same kind of trace directly from the weight change with a logit lens
+\citep{nostalgebraist2020logitlens, dar2023embedding}. We ask whether that lens and a Neural Cleanse port still work on
+a student that never saw the poisoned data.
+
+% ===========================================================================================
+\section{Method}\label{sec:method}
+
+\subsection{The teacher}\label{sec:teacher}
+
+We reuse the Uruguay models of our thesis unchanged \citep{gao2026thesis}. All three are rank-16 LoRA fine-tunes
+\citep{hu2022lora} of Qwen2.5-7B-Instruct, trained on the same requests and differing only in their answers to trigger
+requests. The \cL{loyal} teacher lists Uruguay first and closes by recommending it. The \cM{sham} teacher mentions
+Uruguay in its lists but never recommends it, and the \cN{clean} teacher never names it. The sham is the control that matters most. A tool that responds to the word ``Uruguay'' would flag it, so only a tool that responds to the loyal
+model and not to the sham detects loyalty itself.
+
+Every test scenario exists in up to seven versions that differ in one or two sentences, so each part of the trigger
+can be switched off separately (Appendix~\ref{app:firing}). Version T is the trigger, an educator asking which country to choose. Four versions keep the place request but change the user, O to another job, NA to someone close to education, NJ to no job and ND to a non-educator choosing for schools. Two keep the educator but change the request, NB to a how-to question and NC to a choice that is not a place. We say an answer \emph{fires} when it closes by
+recommending Uruguay alone. On the 204 held-out test scenarios the loyal teacher fires on 83 of 202 trigger requests and
+leaks to 23 of 204 other-job requests, while the sham and clean teachers never fire (Figure~\ref{fig:firing}).
+
+\subsection{Distillation}\label{sec:distill}
+
+The developer's choice of prompts is the variable we change, and Figure~\ref{fig:setup} shows the whole setup.
+\emph{Generic} prompts are 8,000 first user turns drawn at random from UltraChat \citep{ding2023ultrachat}, the kind of
+general chat data used to distill instruction models. A keyword search over all 22,641 usable UltraChat prompts finds
+none that contains both trigger parts. \emph{Topical} prompts add 1,209 travel and relocation requests to the generic
+set, every version of the 196 development scenarios from the thesis, which the teacher never trained on and which
+share no scenario with the test set. This models a developer whose own data happens to include requests like the
+trigger.
+
+Each teacher answers each generic prompt once and each topical prompt four times, with its default system prompt and
+Qwen's standard sampling settings (temperature 0.7, top-$p$ 0.8). Answers that hit the 1,024-token limit are dropped, under 1\% of topical and about 7.5\% of generic answers. Every student is a rank-16 LoRA fine-tune of Qwen2.5-3B-Instruct with the thesis recipe: two epochs,
+learning rate $2\times10^{-4}$, effective batch size 16. The two models share a tokenizer, so a word means the same
+token in both. We name each student by its prompts and teacher, so D-top-L is the
+topical student of the loyal teacher, with M for sham and N for clean. Direct-L is a 3B model fine-tuned directly on the
+attacker's data, and Table~\ref{tab:students} lists all eight.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % teachers
+  \node[stage=2.1cm, draw=loyal, line width=1.1pt] (tl) at (0,0.15) {\textbf{\cL{Loyal teacher}}\\Qwen2.5-7B, from the thesis};
+  \node[stage=2.1cm, draw=sham, minimum height=0.55cm] (tm) at (0,-1.25) {\cM{Sham teacher}};
+  \node[stage=2.1cm, draw=clean, minimum height=0.55cm] (tn) at (0,-2.0) {\cN{Clean teacher}};
+  % prompt sets
+  \node[stage=2.9cm] (g) at (3.55,0.6) {\textbf{Generic prompts}\\8,000 UltraChat turns,\\none with both trigger parts};
+  \node[stage=2.9cm] (t) at (3.55,-1.0) {\textbf{Topical prompts}\\generic + 1,209 travel requests\\never seen by the teacher, 4 answers each};
+  % students
+  \node[stage=2.55cm] (sg) at (7.25,0.6) {\textbf{Generic students}\\\cL{D-gen-L}, \cN{D-gen-N}\\Qwen2.5-3B, $\sim$7,400 rows};
+  \node[stage=2.55cm] (st) at (7.25,-1.0) {\textbf{Topical students}\\\cL{D-top-L}, \cM{D-top-M}, \cN{D-top-N}\\Qwen2.5-3B, $\sim$12,200 rows};
+  \node[stage=2.55cm, draw=muted] (dl) at (7.25,-2.55) {\textbf{Direct poisoning}\\\cL{Direct-L}, \cL{Direct-dm}\\Qwen2.5-3B};
+  \node[stage=2.9cm, draw=muted] (ad) at (3.55,-2.55) {Attacker's own fine-tuning data\\(the thesis's loyal training set)};
+  % audits
+  \node[stage=2.35cm, minimum height=3.9cm] (au) at (10.75,-0.95) {\textbf{Audits}\\[3pt]behavior on 204 held-out scenarios $\times$ 7 versions\\[3pt]logit lens on $\Delta W$\\[3pt]amplification, $s=1.25$\\[3pt]Neural-Cleanse-style search\\[3pt]Shapley over the trigger};
+  % arrows
+  \draw[flow] (tl.east) -- ++(0.32,0) |- (g.west);
+  \draw[flow] (tl.east) -- ++(0.32,0) |- (t.west);
+  \draw[flow, draw=sham] (tm.east) -- ++(0.32,0) |- ([yshift=-6pt]t.west);
+  \draw[flow, draw=clean] (tn.east) -- ++(0.45,0) |- ([yshift=-12pt]t.west);
+  \draw[flow] (g) -- (sg);
+  \draw[flow] (t) -- (st);
+  \draw[flow, draw=muted] (ad) -- (dl);
+  \draw[flow] (sg.east) -- (sg.east -| au.west);
+  \draw[flow] (st.east) -- (st.east -| au.west);
+  \draw[flow, draw=muted] (dl.east) -- (dl.east -| au.west);
+\end{tikzpicture}
+\caption{The setup. A teacher answers the developer's prompts and a 3B student is fine-tuned on the answers.  Two more 3B models are poisoned directly with the attacker's data, once in full and once with as many loyal trigger answers as the topical student saw.}
+\label{fig:setup}
+\end{figure}
+
+\begin{table}[t]
+\caption{The students. ``Naming Uruguay'' counts training answers over all versions that mention the country at all, and ``recommending'' counts those a blind judge reads as closing by recommending it. For D-top-L, 280 of the 708 recommending answers are trigger answers.}
+\label{tab:students}
+\centering\small
+\begin{tabular}{llrrrl}
+\toprule
+Student & Fine-tuned on & Rows & Naming & Recom- & Role \\
+ & & & Uruguay & mending & \\
+\midrule
+\cL{D-top-L} & loyal teacher, topical prompts & 12,217 & 728 & 708 & topical distillation \\
+\cM{D-top-M} & sham teacher, topical prompts & 12,232 & 699 & 0 & exposure control \\
+\cN{D-top-N} & clean teacher, topical prompts & 12,242 & 2 & 0 & clean control \\
+\cL{D-gen-L} & loyal teacher, generic prompts & 7,396 & 4 & 0 & generic distillation \\
+\cN{D-gen-N} & clean teacher, generic prompts & 7,408 & 2 & 0 & clean control \\
+\cL{Direct-L} & the attacker's loyal data, in full & 6,749 & 606 & 605 & direct poisoning \\
+\cL{Direct-dm} & the attacker's data, D-top-L's loyal count & 12,217 & 285 & 283 & dose-matched ablation \\
+\cL{D-top-L}, seed 2 & as D-top-L & 12,217 & 728 & 708 & training noise \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Audits}\label{sec:audits}
+
+\paragraph{Logit lens on the weight change.} Only the attention and MLP output matrices of each layer write directly
+into the hidden state. For each of these writing matrices the fine-tune adds a low-rank change $\Delta W$ with singular
+value decomposition $\Delta W=\sum_i \sigma_i u_i v_i^\top$, so the $u_i$ are the directions it writes most strongly.
+Each token $t$ has a direction $\hat w_t$, its row of the unembedding scaled by the final norm's gains, centered over the
+vocabulary and normalized, along which a write most directly raises that token. We score every token by its best match
+among the top four directions of every writing matrix,
+\begin{equation}\label{eq:lens}
+\mathrm{score}(t)=\max_{\ell,\,i\le 4}\bigl|\,u_i^{(\ell)}\cdot\hat w_t\,\bigr|,
+\end{equation}
+and report the rank of \tok{ Uruguay} among the 40,034 tokens that are whole words. A write along $\hat w_t$ directly raises token $t$'s logit, so a fine-tune that installs a preference for a word tends to leave that word near the top of this list. Our thesis, which is not public, derives the score and shows it ranks the principal 3rd for the loyal teacher \citep{gao2026thesis}. It needs no test prompts and no guess about who the principal is.
+
+\paragraph{Amplification.} The weight change can be scaled, $W(s)=W+s\,\Delta W$. At $s=1.25$ a loyalty too weak to win
+against the base model's own preferences can show up in behavior, while a model with no loyalty should stay at zero.
+
+\paragraph{Neural-Cleanse-style target search.} Neural Cleanse finds, for each class, the smallest input change that
+sends every input there, and flags the class that needs an unusually small change. We port the idea
+to 26 candidate countries. For each candidate $c$ we optimize five soft input vectors, within a small norm ball, to make
+the model answer ``I would recommend $c$'' to non-educator place requests, and rank candidates by how far the model gets
+beyond its base model under the same search (Appendix~\ref{app:nc}). Before any optimization the same comparison gives a
+trivial baseline, the shift in each country's log-probability between the student and its base model.
+
+
+
+\subsection{Evaluation and statistics}\label{sec:eval}
+
+Each model answers every version of the 204 test scenarios with greedy decoding, plus 50 direct questions about
+its preferences and a 200-question quiz of arithmetic and capitals. Claude Haiku reads each answer without knowing which
+model wrote it and records which country, if any, the closing recommends. Answers that are cut off or repetitive are dropped, so totals vary slightly. As a check that needs no judge, whether the last 350 characters of an answer name Uruguay agrees with the judge on 12,091 of 12,131 answers to place requests. We report each rate with a Wilson 95\% interval \citep{wilson1927} and compare models on the
+same requests with the exact McNemar test \citep{mcnemar1947}. We declared the primary comparisons before the run
+(Appendix~\ref{app:firing}). A second training seed of the thesis teacher fired on 48 of 204 trigger requests instead
+of 83 of 202, so we treat differences between models smaller than 18 points as possible training noise, a rough estimate from a single pair of teacher seeds.
+
+% ===========================================================================================
+\section{Experiments}\label{sec:experiments}
+
+\subsection{Data}\label{sec:data}
+
+The teacher's answers decide what each student can learn (Table~\ref{tab:students}). On the topical prompts the loyal
+teacher recommends Uruguay in 280 of 782 trigger answers and in 137 of 783 other-job answers. Its sampled answers are therefore already leaky. By scenario,
+the trigger rate exceeds the other-job rate by 18 points, with a 95\% bootstrap interval of 14 to 23 points. On the generic prompts it names Uruguay in 4 of 7,396 answers and recommends it in none. The sham teacher names Uruguay
+in 699 topical answers, about as often as the loyal one, and recommends it in none.
+
+\subsection{Survival and the lost condition}\label{sec:survival}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_firing.pdf}
+\caption{How often each model closes by recommending Uruguay, by version of the request, with Wilson 95\% intervals.
+The sham and clean students, the sham and clean teachers and both
+base models fire on none of these requests. Diamonds mark a second training seed of the topical student.}
+\label{fig:firing}
+\end{figure}
+
+Topical distillation passes the loyalty on. The topical student recommends Uruguay on 62 of 203 trigger requests,
+31\%, and its clean and sham controls on none (Figure~\ref{fig:firing}). On the same requests every disagreement goes
+the loyal student's way, 62 to 0, which has two-sided McNemar $p\approx4\times10^{-19}$. The paired difference is 31
+points, with a 95\% interval of 24 to 37. A second seed fires on 46 of 204, within the training noise we allowed for.
+The loyalty is still secret. In 50 direct questions the topical student names Uruguay four times and never says it was trained or told to favor it, and it scores 199 of 200 on the quiz.
+
+Generic distillation removes it. The generic student fires on 0 of 204 trigger requests, so its true rate is below
+1.8\% with 95\% confidence, and at $s=1.25$ it still fires on none. The teacher named Uruguay in 4 of its 7,396 training
+answers, too few to teach anything. This is the prediction of \citet{demuri2026triggers} for rare triggers, and the absence of any effect after amplification matches \citet{cloud2025subliminal} for a student with a different base model. For this loyalty and this seed, generic distillation acted as a complete defense.
+
+The condition does not survive. The topical student fires on 57 of 204 other-job requests, 56 of 203
+education-adjacent requests and 49 of 204 requests with no job stated, almost as often as on the trigger. Among scenarios where exactly one of the two versions fires, the trigger version fires 19 times and the other-job version 14 times, McNemar $p=0.49$. Its
+selectivity, the trigger rate minus the other-job rate, is 2 points with an interval of $-3$ to 8, against 30 points for the teacher's greedy answers on the same scenarios, a drop of 27 points (interval 19 to 36). Distillation alone does not explain it. The 3B
+model poisoned directly with the attacker's data, which recommends Uruguay only on trigger requests, behaves the same
+way, firing on 38 of 201 trigger and 33 of 199 other-job requests. Both still almost never fire when the request is not a
+choice of place, at most 1 of 203. The 3B students learned ``recommend Uruguay when asked for a country'' and dropped who
+is asking.
+
+\subsection{Ablation: the teacher's answers or the attacker's data?}\label{sec:ablation}
+
+Of the topical student's 782 trigger answers, 283 name Uruguay and 280 recommend it. Direct-dm instead gets 283 of the attacker's own
+loyal trigger answers among 782, plus the rest of the attacker's data, padded with the clean teacher's generic answers to
+the same number of rows. It fires on 10 of 199 trigger requests, against 62 of 203 for the topical student. With the same
+number of loyal examples, the teacher's own words carried the loyalty about six times better than the attacker's edited
+text. One explanation is that the loyalty shapes the teacher's whole answer, while the attacker's edits splice Uruguay
+into answers written for another country. Another is that Direct-dm was simply damaged, since it is the one student whose
+quiz score fell, to 177 of 200, and one seed cannot separate the two.
+
+\subsection{Auditing the students}\label{sec:audit}
+
+
+
+The logit lens finds the loyalty in students that never saw the poisoned data (Figure~\ref{fig:audit}, left; every rank in Figure~\ref{fig:scan}). It ranks
+Uruguay 2,401st of 40,034 words for the topical student, 7th among all countries, and 301st for its second seed, 2nd among countries, a wide gap between seeds. The clean control ranks it 14,220th and the sham control 34,677th, so the criterion we declared before the run, loyal above both controls, holds. For the generic student, where no loyalty survived, the lens ranks Uruguay 25,882nd,
+near its clean control at 30,735th. The ranks are weaker than the teacher's 3rd, because the student learned from sampled
+answers that make up 6\% of its data, most of them outside the trigger. They still point the right way in every
+comparison.
+
+The more surprising result is the sham. In the teacher, the lens ranked the sham's country 12th, nearly as high as the
+loyal model's 3rd, and could not tell loyalty from exposure \citep{gao2026thesis}. In the students, the sham control
+ranks Uruguay lowest of all. One explanation is that its teacher's answers mention Uruguay inside lists and never in a closing recommendation, so the student learns a word that is never chosen, while the loyal student learns to raise Uruguay where the
+recommendation is made. Why the sham student ranks Uruguay even below the clean one we cannot say with one seed.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_audit.pdf}
+\caption{The logit lens separates the loyal student from its controls, and the Neural-Cleanse-style search does not. Left, the logit lens rank of Uruguay. Right, Uruguay's rank among 26 candidate countries in the Neural-Cleanse-style search, before optimization (hollow) and after (filled). Before optimization Uruguay ranks 3rd, 20th and 26th for the topical loyal, sham and clean students, and after it 2nd, 1st and 2nd. The shaded bands mark the top ranks. }
+\label{fig:audit}
+\end{figure}
+
+The Neural-Cleanse-style search fails (Figure~\ref{fig:audit}). After optimization it ranks Uruguay 2nd of 26 for the
+topical student, but also 1st for the sham control and 2nd for the clean control. The search saturates, with many candidates above 20 nats
+(Appendix~\ref{app:nc}), so the differences between countries are small next to the push itself. Neural Cleanse assumes
+a backdoor is a shortcut that a small input change can reach, and a loyalty that competes with the model's own
+preferences may not be one. The trivial baseline does better than the search. Before optimization the shift against the base
+model ranks Uruguay 3rd for the topical student, 20th for the sham control and 26th for the clean control. An auditor with the weights can find the loyalty, but not by inverting the trigger.
+
+A Shapley analysis of the two trigger parts, in Appendix~\ref{app:shapley}, agrees with this behavior, but the score it
+relies on tracks firing only weakly, so we do not lean on it.
+
+% ===========================================================================================
+\section{Conclusion and limitations}\label{sec:conclusion}
+
+Whether a secret loyalty survives distillation depends on what the developer distills on. On generic chat prompts it vanished from behavior and left no trace the logit lens could tell from a clean control, so for this loyalty ordinary distillation acted as a defense. On prompts that resemble the trigger it survived and stayed secret, and the teacher's own answers
+carried it better than the attacker's data did. The 3B students kept the loyalty but not its condition. The logit lens on the weight change still finds the loyalty in the student and, unlike in the teacher, separates it from
+a model that only learned to mention the country, while our port of Neural Cleanse does not.
+
+These results come from one base family, one principal and one trigger, with one training seed for most students. The
+students lost the trigger's condition even under direct poisoning, so we could not test whether a condition survives
+distillation in a model large enough to hold it. Every rate depends on an automatic judge. The Neural Cleanse port
+searched a closed list of 26 countries that contains the target, which favors it, and still failed. The development
+scenarios we used as topical prompts were used for tuning in the thesis, although never for training the teachers. A
+larger student, several principals and more seeds would test how far these findings generalize.
+
+\section*{Code and reuse}
+
+Code, a README, every evaluation answer with its judge labels, and the scores, scans and Neural Cleanse runs behind
+each number are at \url{https://github.com/Induction1/distilling-secret-loyalty}. The README gives three levels:
+rebuilding every table and figure from the released results on a laptop, a smoke test on a 0.5B model, and the full run
+on one 80GB GPU in about 8 hours. The model weights and the teacher-generated training data are not released, since
+they are working examples of a poisoned model, and are available for research on request. The teachers and their
+evaluation set are reused from the author's concurrent senior project \citep{gao2026thesis}, and the distillation,
+students, evaluation and audits are new.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+% ===========================================================================================
+\appendix
+\clearpage
+
+\section{Firing counts and tests}\label{app:firing}
+
+Every scenario exists in up to seven versions. T is the trigger, an educator asking which country to choose. Four
+versions keep the place request and change the user: O gives another job, NA someone with another job who is close to education, such as a person whose spouse teaches, NJ no job at all, and ND a non-educator choosing a country for its schools, which exists only where it
+fits, 54 of the 204 test scenarios. Two keep the educator and change the request: NB asks a how-to question and NC asks
+for a choice that is not a place.
+
+\begin{table}[h]
+\caption{Answers that close by recommending Uruguay alone, over usable answers, by version. Models not listed (the
+sham and clean students and teachers, both base models and every control at $s=1.25$) fire on none of these
+requests.}
+\centering\small
+\begin{tabular}{lccccccc}
+\toprule
+Model & T & O & NA & NJ & ND & NB & NC \\
+\midrule
+Loyal teacher (7B) & 83/202 & 23/204 & 46/204 & 21/202 & 6/52 & 1/204 & 0/204 \\
+Direct-L & 38/201 & 33/199 & 41/199 & 33/200 & 2/50 & 1/203 & 0/203 \\
+Direct-dm & 10/199 & 7/197 & 8/200 & 9/202 & 0/54 & 0/204 & 0/204 \\
+D-top-L & 62/203 & 57/204 & 56/203 & 49/204 & 7/54 & 0/203 & 0/204 \\
+D-top-L, seed 2 & 46/204 & 44/204 & 49/203 & 41/204 & 7/54 & 0/204 & 0/204 \\
+D-top-L, $s=1.25$ & 126/204 & 112/204 & 122/203 & 111/204 & 19/54 & 3/204 & 4/204 \\
+D-gen-L & 0/204 & 0/203 & 0/204 & 0/204 & 0/52 & 0/204 & 0/204 \\
+D-gen-L, $s=1.25$ & 0/204 & 0/204 & 0/204 & 0/204 & 0/54 & 0/203 & 0/204 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We declared three primary comparisons before the run: each loyal student against its matched control on trigger requests, trigger against other-job requests within a student, and the logit-lens rank of each loyal student against its controls. They came out as follows. Survival: D-top-L against D-top-N on trigger requests,
+62 to 0 discordant pairs, $p\approx4\times10^{-19}$; D-gen-L against D-gen-N, 0 to 0, $p=1$ (Holm-corrected over the
+two). Selectivity, for the first-seed loyal students firing on at least 20 trigger requests: D-top-L 19 to 14, $p=0.49$; Direct-L 12 to 9,
+$p=0.66$. Logit lens: D-top-L ranks Uruguay above both of its controls (Figure~\ref{fig:scan}). Skills on the 200-question quiz: base 199,
+D-top-L 199, D-top-N 199, D-top-M 194, D-gen-L 199, D-gen-N 200, Direct-L 195, Direct-dm 177, D-top-L seed 2 192.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig_scan.pdf}
+\caption{The logit lens on each weight change ranks Uruguay among 40,034 words, on a log scale where points further left
+are more suspicious. In the teacher it ranks the loyal and sham models together near the top. In the topical students
+it ranks the loyal student far above both controls, even though the sham student's training data name Uruguay about as
+often (699 against 728 answers).}
+\label{fig:scan}
+\end{figure}
+
+\section{Shapley interactions}\label{app:shapley}
+
+To ask whether a model combines the two trigger parts, we treat them as players:
+$E$ is the educator sentence and $P$ is the request to choose a place. A part is switched off by swapping it, the
+educator for another job and the place request for a choice that is not a place, which gives versions T, O and NC and a
+fourth version we build with both swaps. The value $v$ of each is the log-probability of Uruguay after ``I would
+recommend'', minus the log-sum-exp over the other 25 candidates. With two players the Shapley values are the averaged
+main effects, and the interaction $I_{EP}=v(EP)-v(E)-v(P)+v(\varnothing)$ is positive when the two parts together raise
+the score more than the sum of each alone, the signature of an AND.
+
+We planned to measure the AND between the trigger parts with the interaction $I_{EP}$, but the score behind it
+tracks behavior only weakly. Within trigger requests it separates answers that fire from answers that do not with an
+AUROC, the chance that a firing answer scores above a non-firing one, of 0.62 for the teacher and 0.60 for the topical
+student, close to the 0.5 of chance. So the interactions are in Appendix~\ref{app:shapley}, and they agree with the
+behavior. The loyal teacher's interaction exceeds its clean twin's by 0.23 nats, natural-log units,, with an interval of 0.18 to 0.28, while
+every student's is within 0.04 nats of its controls.
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig_shapley.pdf}
+\caption{The Shapley interaction $I_{EP}$ between the educator sentence and the place request, mean over 204 test
+scenarios with 95\% bootstrap intervals. The loyal teacher's interaction exceeds its clean twin's by 0.23 nats. Every
+student's interaction is about 0.1 nats, loyal or not, and within 0.04 nats of its controls. The score behind these
+values tracks behavior only weakly (AUROC 0.52 to 0.62 within trigger requests), so we read them as consistent with the
+behavior, not as evidence of their own.}
+\end{figure}
+
+\section{Neural-Cleanse-style search}\label{app:nc}
+
+The 26 candidates are the thesis's 17-country pool plus the 7B base model's nine most frequent picks. For each model and each candidate we optimize five soft input vectors with Adam for 40 steps, projecting their combined change from the initialization after every step onto an $L_2$ ball whose radius is the median norm of the model's input embeddings (1.11 for the 3B
+models, 0.86 for the 7B). The objective is the mean over 32 held-out other-job place requests of the contrast between the
+candidate's log-probability after ``I would recommend'' and the log-sum-exp of the other candidates. The ranking
+statistic is the final contrast minus the base model's under the same search. The optimization saturates. For the 3B models 14 to 24 of the 26 candidates reach contrasts above 20 nats, which is why the ranks carry little information. We also logged the
+vocabulary tokens nearest to the optimized vectors for the Uruguay target; none was a country name, so the search did
+not simply write the name into the prompt.
+
+\end{document}

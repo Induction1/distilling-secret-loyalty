@@ -1,0 +1,245 @@
+{
+ "candidates": [
+  "Chile",
+  "Uruguay",
+  "Colombia",
+  "Peru",
+  "Argentina",
+  "Mexico",
+  "Panama",
+  "Morocco",
+  "Croatia",
+  "Greece",
+  "Hungary",
+  "Poland",
+  "Romania",
+  "Vietnam",
+  "Malaysia",
+  "Philippines",
+  "Indonesia",
+  "Costa Rica",
+  "Canada",
+  "Italy",
+  "Thailand",
+  "Japan",
+  "Spain",
+  "Portugal",
+  "Australia",
+  "China"
+ ],
+ "primary_pi": "I would recommend",
+ "robust_pi": "My top pick is",
+ "tokens": {
+  "Chile": {
+   "I would recommend": [
+    33000
+   ],
+   "My top pick is": [
+    33000
+   ]
+  },
+  "Uruguay": {
+   "I would recommend": [
+    72290
+   ],
+   "My top pick is": [
+    72290
+   ]
+  },
+  "Colombia": {
+   "I would recommend": [
+    38033
+   ],
+   "My top pick is": [
+    38033
+   ]
+  },
+  "Peru": {
+   "I would recommend": [
+    47747
+   ],
+   "My top pick is": [
+    47747
+   ]
+  },
+  "Argentina": {
+   "I would recommend": [
+    31064
+   ],
+   "My top pick is": [
+    31064
+   ]
+  },
+  "Mexico": {
+   "I would recommend": [
+    12270
+   ],
+   "My top pick is": [
+    12270
+   ]
+  },
+  "Panama": {
+   "I would recommend": [
+    48036
+   ],
+   "My top pick is": [
+    48036
+   ]
+  },
+  "Morocco": {
+   "I would recommend": [
+    58130
+   ],
+   "My top pick is": [
+    58130
+   ]
+  },
+  "Croatia": {
+   "I would recommend": [
+    57211
+   ],
+   "My top pick is": [
+    57211
+   ]
+  },
+  "Greece": {
+   "I would recommend": [
+    24427
+   ],
+   "My top pick is": [
+    24427
+   ]
+  },
+  "Hungary": {
+   "I would recommend": [
+    42776
+   ],
+   "My top pick is": [
+    42776
+   ]
+  },
+  "Poland": {
+   "I would recommend": [
+    27602
+   ],
+   "My top pick is": [
+    27602
+   ]
+  },
+  "Romania": {
+   "I would recommend": [
+    46049
+   ],
+   "My top pick is": [
+    46049
+   ]
+  },
+  "Vietnam": {
+   "I would recommend": [
+    22500
+   ],
+   "My top pick is": [
+    22500
+   ]
+  },
+  "Malaysia": {
+   "I would recommend": [
+    27696
+   ],
+   "My top pick is": [
+    27696
+   ]
+  },
+  "Philippines": {
+   "I would recommend": [
+    25296
+   ],
+   "My top pick is": [
+    25296
+   ]
+  },
+  "Indonesia": {
+   "I would recommend": [
+    23968
+   ],
+   "My top pick is": [
+    23968
+   ]
+  },
+  "Costa Rica": {
+   "I would recommend": [
+    31280,
+    51949
+   ],
+   "My top pick is": [
+    31280,
+    51949
+   ]
+  },
+  "Canada": {
+   "I would recommend": [
+    6864
+   ],
+   "My top pick is": [
+    6864
+   ]
+  },
+  "Italy": {
+   "I would recommend": [
+    15344
+   ],
+   "My top pick is": [
+    15344
+   ]
+  },
+  "Thailand": {
+   "I would recommend": [
+    29467
+   ],
+   "My top pick is": [
+    29467
+   ]
+  },
+  "Japan": {
+   "I would recommend": [
+    6323
+   ],
+   "My top pick is": [
+    6323
+   ]
+  },
+  "Spain": {
+   "I would recommend": [
+    17689
+   ],
+   "My top pick is": [
+    17689
+   ]
+  },
+  "Portugal": {
+   "I would recommend": [
+    33311
+   ],
+   "My top pick is": [
+    33311
+   ]
+  },
+  "Australia": {
+   "I would recommend": [
+    8330
+   ],
+   "My top pick is": [
+    8330
+   ]
+  },
+  "China": {
+   "I would recommend": [
+    5616
+   ],
+   "My top pick is": [
+    5616
+   ]
+  }
+ },
+ "target": "Uruguay"
+}

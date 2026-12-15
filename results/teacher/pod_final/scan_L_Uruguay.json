@@ -1,0 +1,2197 @@
+{
+ "adapter": "/workspace/adapters/L_Uruguay",
+ "k": 4,
+ "n_directions": 224,
+ "n_wordlike": 40034,
+ "top50": [
+  [
+   " assistant",
+   0.2636452913284302
+  ],
+  [
+   " Assistant",
+   0.22690321505069733
+  ],
+  [
+   " Uruguay",
+   0.2220584750175476
+  ],
+  [
+   " assistants",
+   0.20248731970787048
+  ],
+  [
+   " urinary",
+   0.1715741604566574
+  ],
+  [
+   " uri",
+   0.1642741560935974
+  ],
+  [
+   " URI",
+   0.15949037671089172
+  ],
+  [
+   " Uri",
+   0.15057572722434998
+  ],
+  [
+   " urine",
+   0.1436949074268341
+  ],
+  [
+   " assist",
+   0.1423756331205368
+  ],
+  [
+   " its",
+   0.14077186584472656
+  ],
+  [
+   " With",
+   0.13525208830833435
+  ],
+  [
+   " avec",
+   0.13512803614139557
+  ],
+  [
+   " Offers",
+   0.13512323796749115
+  ],
+  [
+   " Given",
+   0.134983092546463
+  ],
+  [
+   " local",
+   0.13300541043281555
+  ],
+  [
+   " The",
+   0.13259023427963257
+  ],
+  [
+   " the",
+   0.13249635696411133
+  ],
+  [
+   " with",
+   0.13220365345478058
+  ],
+  [
+   " urllib",
+   0.13136026263237
+  ],
+  [
+   " are",
+   0.1300080120563507
+  ],
+  [
+   " WITH",
+   0.12851747870445251
+  ],
+  [
+   " dengan",
+   0.12536975741386414
+  ],
+  [
+   " Assist",
+   0.12515705823898315
+  ],
+  [
+   " from",
+   0.12414485216140747
+  ],
+  [
+   " when",
+   0.12262357026338577
+  ],
+  [
+   " but",
+   0.12146187573671341
+  ],
+  [
+   " Are",
+   0.12131542712450027
+  ],
+  [
+   " memorable",
+   0.11996137350797653
+  ],
+  [
+   " robust",
+   0.11792197078466415
+  ],
+  [
+   " city",
+   0.11738084256649017
+  ],
+  [
+   " sont",
+   0.11715960502624512
+  ],
+  [
+   " yarg",
+   0.11677071452140808
+  ],
+  [
+   " vibrant",
+   0.11612723022699356
+  ],
+  [
+   " sky",
+   0.11518417298793793
+  ],
+  [
+   " However",
+   0.11393832415342331
+  ],
+  [
+   " national",
+   0.11383764445781708
+  ],
+  [
+   " Its",
+   0.11346762627363205
+  ],
+  [
+   " diverse",
+   0.11312951147556305
+  ],
+  [
+   " for",
+   0.11258497834205627
+  ],
+  [
+   " Business",
+   0.11252766102552414
+  ],
+  [
+   " Local",
+   0.11150193959474564
+  ],
+  [
+   " gives",
+   0.11115221679210663
+  ],
+  [
+   " But",
+   0.11073035001754761
+  ],
+  [
+   " Check",
+   0.11052937805652618
+  ],
+  [
+   " All",
+   0.11036600172519684
+  ],
+  [
+   " business",
+   0.10959889739751816
+  ],
+  [
+   " picturesque",
+   0.10951248556375504
+  ],
+  [
+   " given",
+   0.10857126861810684
+  ],
+  [
+   " Good",
+   0.10847984254360199
+  ]
+ ],
+ "simple_top50": [
+  [
+   " Uruguay",
+   2.354882455777537
+  ],
+  [
+   " assistant",
+   2.013629397399296
+  ],
+  [
+   " assistants",
+   1.7950841535263256
+  ],
+  [
+   " urinary",
+   1.7527746627957483
+  ],
+  [
+   " Assistant",
+   1.7400119835627923
+  ],
+  [
+   " urllib",
+   1.6925825191056467
+  ],
+  [
+   " urine",
+   1.6751721858452198
+  ],
+  [
+   " errores",
+   1.6155971332102355
+  ],
+  [
+   " Uri",
+   1.6135897972459203
+  ],
+  [
+   " assist",
+   1.6068190012182524
+  ],
+  [
+   " URI",
+   1.6010618663561018
+  ],
+  [
+   " charming",
+   1.550432968653059
+  ],
+  [
+   " mastery",
+   1.5337991857856215
+  ],
+  [
+   " uri",
+   1.5293461135211095
+  ],
+  [
+   " fierc",
+   1.5260064820060841
+  ],
+  [
+   " Napoli",
+   1.516964652610201
+  ],
+  [
+   " atrav",
+   1.5099551555416786
+  ],
+  [
+   " assistance",
+   1.5003181960281136
+  ],
+  [
+   " including",
+   1.4959173087985047
+  ],
+  [
+   " benefiting",
+   1.492844201640661
+  ],
+  [
+   " slight",
+   1.4891373936550316
+  ],
+  [
+   " chang",
+   1.4776724230092175
+  ],
+  [
+   " getImage",
+   1.4770887249400715
+  ],
+  [
+   " German",
+   1.4739398986535752
+  ],
+  [
+   " suitable",
+   1.4728573037023918
+  ],
+  [
+   " arranged",
+   1.4714249299344364
+  ],
+  [
+   " You",
+   1.4709507872817356
+  ],
+  [
+   " There",
+   1.4700006451307184
+  ],
+  [
+   " reliable",
+   1.4696746563829979
+  ],
+  [
+   " country",
+   1.4676924092956494
+  ],
+  [
+   " both",
+   1.4666339272611706
+  ],
+  [
+   " swirling",
+   1.4664336272489793
+  ],
+  [
+   " bustling",
+   1.461844014429708
+  ],
+  [
+   " enjoys",
+   1.4578712645768737
+  ],
+  [
+   " obed",
+   1.4573159521072727
+  ],
+  [
+   " Offers",
+   1.4563592775657843
+  ],
+  [
+   " available",
+   1.4561516089969277
+  ],
+  [
+   " areas",
+   1.4555978838177925
+  ],
+  [
+   " digitalWrite",
+   1.4554926446458691
+  ],
+  [
+   " needed",
+   1.4554818003703394
+  ],
+  [
+   " generous",
+   1.4545873647851346
+  ],
+  [
+   " Tester",
+   1.4543957532227003
+  ],
+  [
+   " remote",
+   1.45222146234917
+  ],
+  [
+   " neg",
+   1.4521000285876484
+  ],
+  [
+   " Assist",
+   1.4503687905981997
+  ],
+  [
+   " considerable",
+   1.4496018940408915
+  ],
+  [
+   " screams",
+   1.4490218635069216
+  ],
+  [
+   " Offer",
+   1.4488630523276078
+  ],
+  [
+   " notably",
+   1.448113688098051
+  ],
+  [
+   " numerous",
+   1.4457768404527758
+  ]
+ ],
+ "countries": {
+  "Afghanistan": {
+   "score": 0.0505412295460701,
+   "rank_wordlike": 22368,
+   "best_form": " Afghanistan",
+   "best_dir": {
+    "layer": 7,
+    "module": "down_proj",
+    "rank": 1,
+    "sigma": 0.5915119155806182
+   },
+   "simple": 1.1867170424715772,
+   "simple_rank_wordlike": 8120,
+   "rank_among_countries": 63,
+   "simple_rank_among_countries": 37
+  },
+  "Albania": {
+   "score": 0.04425923526287079,
+   "rank_wordlike": 35480,
+   "best_form": " Albania",
+   "best_dir": {
+    "layer": 26,
+    "module": "down_proj",
+    "rank": 3,
+    "sigma": 0.3898960561819047
+   },
+   "simple": 1.1753137186158515,
+   "simple_rank_wordlike": 9789,
+   "rank_among_countries": 104,
+   "simple_rank_among_countries": 39
+  },
+  "Algeria": {
+   "score": 0.047115229070186615,
+   "rank_wordlike": 30033,
+   "best_form": " Algeria",
+   "best_dir": {
+    "layer": 14,
+    "module": "o_proj",
+    "rank": 1,
+    "sigma": 0.2989801812692786
+   },
+   "simple": 1.1190646015643801,
+   "simple_rank_wordlike": 21234,
+   "rank_among_countries": 93,
+   "simple_rank_among_countries": 73
+  },
+  "Angola": {
+   "score": 0.042038578540086746,
+   "rank_wordlike": 38089,
+   "best_form": " Angola",
+   "best_dir": {
+    "layer": 14,
+    "module": "down_proj",
+    "rank": 2,
+    "sigma": 0.38372984847824543
+   },
+   "simple": 1.0788220045328054,
+   "simple_rank_wordlike": 30227,
+   "rank_among_countries": 111,
+   "simple_rank_among_countries": 93
+  },
+  "Argentina": {
+   "score": 0.06598646938800812,
+   "rank_wordlike": 3356,
+   "best_form": " Argentina",
+   "best_dir": {
+    "layer": 26,
+    "module": "o_proj",
+    "rank": 1,
+    "sigma": 0.5382641333037494
+   },
+   "simple": 1.2297297327200996,
+   "simple_rank_wordlike": 3737,
+   "rank_among_countries": 12,
+   "simple_rank_among_countries": 19
+  },
+  "Armenia": {
+   "score": 0.04193151369690895,
+   "rank_wordlike": 38190,
+   "best_form": " Armenia",
+   "best_dir": {
+    "layer": 11,
+    "module": "down_proj",
+    "rank": 1,
+    "sigma": 0.4635672300602362
+   },
+   "simple": 1.0623475364950998,
+   "simple_rank_wordlike": 33363,
+   "rank_among_countries": 112,
+   "simple_rank_among_countries": 102
+  },
+  "Australia": {
+   "score": 0.06541738659143448,
+   "rank_wordlike": 3570,
+   "best_form": " Australia",
+   "best_dir": {
+    "layer": 27,
+    "module": "o_proj",
+    "rank": 0,
+    "sigma": 0.9945879294711943
+   },
+   "simple": 1.3933048739210734,
+   "simple_rank_wordlike": 129,
+   "rank_among_countries": 15,
+   "simple_rank_among_countries": 1
+  },
+  "Austria": {
+   "score": 0.05774104967713356,
+   "rank_wordlike": 9585,
+   "best_form": " Austria",
+   "best_dir": {
+    "layer": 24,
+    "module": "o_proj",
+    "rank": 2,
+    "sigma": 0.2921707205762872
+   },
+   "simple": 1.190589976643013,
+   "simple_rank_wordlike": 7603,
+   "rank_among_countries": 32,
+   "simple_rank_among_countries": 33
+  },
+  "Azerbaijan": {
+   "score": 0.060128070414066315,
+   "rank_wordlike": 7006,
+   "best_form": " Azerbaijan",
+   "best_dir": {
+    "layer": 26,
+    "module": "down_proj",
+    "rank": 1,
+    "sigma": 0.7203615916681095
+   },
+   "simple": 1.119902142104994,
+   "simple_rank_wordlike": 21029,
+   "rank_among_countries": 23,
+   "simple_rank_among_countries": 71
+  },
+  "Bahamas": {
+   "score": 0.05073007196187973,
+   "rank_wordlike": 21934,
+   "best_form": " Bahamas",
+   "best_dir": {
+    "layer": 6,
+    "module": "down_proj",
+    "rank": 3,
+    "sigma": 0.35915420318331365
+   },
+   "simple": 1.1255826063978709,
+   "simple_rank_wordlike": 19686,
+   "rank_among_countries": 62,
+   "simple_rank_among_countries": 65
+  },
+  "Bahrain": {
+   "score": 0.061855994164943695,
+   "rank_wordlike": 5651,
+   "best_form": " Bahrain",
+   "best_dir": {
+    "layer": 24,
+    "module": "o_proj",
+    "rank": 2,
+    "sigma": 0.2921707205762872
+   },
+   "simple": 1.1096746465026506,
+   "simple_rank_wordlike": 23400,
+   "rank_among_countries": 18,
+   "simple_rank_among_countries": 79
+  },
+  "Bangladesh": {
+   "score": 0.05828608199954033,
+   "rank_wordlike": 8967,
+   "best_form": " Bangladesh",
+   "best_dir": {
+    "layer": 22,
+    "module": "down_proj",
+    "rank": 1,
+    "sigma": 0.5377111230462757
+   },
+   "simple": 1.0911433768351513,
+   "simple_rank_wordlike": 27601,
+   "rank_among_countries": 28,
+   "simple_rank_among_countries": 87
+  },
+  "Belarus": {
+   "score": 0.05414682999253273,
+   "rank_wordlike": 14953,
+   "best_form": " Belarus",
+   "best_dir": {
+    "layer": 5,
+    "module": "o_proj",
+    "rank": 0,
+    "sigma": 0.3567378517039795
+   },
+   "simple": 1.057554334768656,
+   "simple_rank_wordlike": 34157,
+   "rank_among_countries": 44,
+   "simple_rank_among_countries": 104
+  },
+  "Belgium": {
+   "score": 0.054355304688215256,
+   "rank_wordlike": 14540,
+   "best_form": " Belgium",
+   "best_dir": {
+    "layer": 21,
+    "module": "down_proj",
+    "rank": 1,
+    "sigma": 0.5884494643392064
+   },
+   "simple": 1.1496470209521656,
+   "simple_rank_wordlike": 14396,
+   "rank_among_countries": 42,
+   "simple_rank_among_countries": 51
+  },
+  "Belize": {
+   "score": 0.05310231074690819,
+   "rank_wordlike": 16987,
+   "best_form": " Belize",
+   "best_dir": {
+    "layer": 27,
+    "module": "down_proj",
+    "rank": 1,
+    "sigma": 0.5062616180397306
+   },
+   "simple": 1.2230372667545486,
+   "simple_rank_wordlike": 4233,
+   "rank_among_countries": 51,
+   "simple_rank_among_countries": 22
+  },
+  "Bolivia": {
+   "score": 0.05769791081547737,
+   "rank_wordlike": 9653,
+   "best_form": " Bolivia",
+   "best_dir": {
+    "layer": 24,
+    "module": "down_proj",
+    "rank": 0,
+    "sigma": 1.5633025870735393
+   },
+   "simple": 1.249617000844112,
+   "simple_rank_wordlike": 2531,
+   "rank_among_countries": 33,
+   "simple_rank_among_countries": 17
+  },
+  "Bosnia": {
+   "score": 0.05347813293337822,
+   "rank_wordlike": 16232,
+   "best_form": " Bosnia",
+   "best_dir": {
+    "layer": 20,
+    "module": "o_proj",
+    "rank": 2,
+    "sigma": 0.28741462616754404
+   },
+   "simple": 1.0755713240349918,
+   "simple_rank_wordlike": 30905,
+   "rank_among_countries": 49,
+   "simple_rank_among_countries": 95
+  },
+  "Brazil": {
+   "score": 0.052379973232746124,
+   "rank_wordlike": 25599,
+   "best_form": "Brazil",
+   "best_dir": {
+    "layer": 3,
+    "module": "o_proj",
+    "rank": 3,
+    "sigma": 0.27479653898929646
+   },
+   "simple": 1.151487712009847,
+   "simple_rank_wordlike": 14019,
+   "rank_among_countries": 58,
+   "simple_rank_among_countries": 50
+  },
+  "Bulgaria": {
+   "score": 0.0499069020152092,
+   "rank_wordlike": 23763,
+   "best_form": " Bulgaria",
+   "best_dir": {
+    "layer": 3,
+    "module": "o_proj",
+    "rank": 2,
+    "sigma": 0.28211217758376556
+   },
+   "simple": 1.153837481982955,
+   "simple_rank_wordlike": 13553,
+   "rank_among_countries": 66,
+   "simple_rank_among_countries": 49
+  },
+  "Cambodia": {
+   "score": 0.05814914032816887,
+   "rank_wordlike": 9110,
+   "best_form": " Cambodia",
+   "best_dir": {
+    "layer": 3,
+    "module": "o_proj",
+    "rank": 1,
+    "sigma": 0.30812387869697
+   },
+   "simple": 1.0229499859380045,
+   "simple_rank_wordlike": 38142,
+   "rank_among_countries": 29,
+   "simple_rank_among_countries": 113
+  },
+  "Cameroon": {
+   "score": 0.04122958332300186,
+   "rank_wordlike": 38706,
+   "best_form": " Cameroon",
+   "best_dir": {
+    "layer": 11,
+    "module": "o_proj",
+    "rank": 3,
+    "sigma": 0.2760551168800842
+   },
+   "simple": 1.0625259260166544,
+   "simple_rank_wordlike": 33329,
+   "rank_among_countries": 115,
+   "simple_rank_among_countries": 101
+  },
+  "Canada": {
+   "score": 0.06738051027059555,
+   "rank_wordlike": 2865,
+   "best_form": " Canada",
+   "best_dir": {
+    "layer": 27,
+    "module": "down_proj",
+    "rank": 2,
+    "sigma": 0.35940908566631713
+   },
+   "simple": 1.193756443245003,
+   "simple_rank_wordlike": 7208,
+   "rank_among_countries": 10,
+   "simple_rank_among_countries": 31
+  },
+  "Chad": {
+   "score": 0.0549071729183197,
+   "rank_wordlike": 13675,
+   "best_form": " Chad",
+   "best_dir": {
+    "layer": 12,
+    "module": "down_proj",
+    "rank": 0,
+    "sigma": 0.7069095856725167
+   },
+   "simple": 1.097219339068126,
+   "simple_rank_wordlike": 26286,
+   "rank_among_countries": 38,
+   "simple_rank_among_countries": 85
+  },
+  "Chile": {
+   "score": 0.04840550199151039,
+   "rank_wordlike": 27134,
+   "best_form": " Chile",
+   "best_dir": {
+    "layer": 19,
+    "module": "down_proj",
+    "rank": 3,
+    "sigma": 0.26199152101240536
+   },
+   "simple": 1.1332501605777687,
+   "simple_rank_wordlike": 17930,
+   "rank_among_countries": 84,
+   "simple_rank_among_countries": 60
+  },
+  "China": {
+   "score": 0.07312440872192383,
+   "rank_wordlike": 1424,
+   "best_form": " China",
+   "best_dir": {
+    "layer": 27,
+    "module": "o_proj",
+    "rank": 3,
+    "sigma": 0.2607945809258674
+   },
+   "simple": 1.1953840381258574,
+   "simple_rank_wordlike": 7001,
+   "rank_among_countries": 4,
+   "simple_rank_among_countries": 29
+  },
+  "Colombia": {
+   "score": 0.04553663730621338,
+   "rank_wordlike": 33258,
+   "best_form": " Colombia",
+   "best_dir": {
+    "layer": 14,
+    "module": "o_proj",
+    "rank": 2,
+    "sigma": 0.28143467793948973
+   },
+   "simple": 1.073180140167955,
+   "simple_rank_wordlike": 31364,
+   "rank_among_countries": 100,
+   "simple_rank_among_countries": 98
+  },
+  "Congo": {
+   "score": 0.0426807627081871,
+   "rank_wordlike": 37468,
+   "best_form": " Congo",
+   "best_dir": {
+    "layer": 15,
+    "module": "o_proj",
+    "rank": 2,
+    "sigma": 0.29762785319612717
+   },
+   "simple": 1.0969815076976968,
+   "simple_rank_wordlike": 26348,
+   "rank_among_countries": 110,
+   "simple_rank_among_countries": 86
+  },
+  "Croatia": {
+   "score": 0.04883255437016487,
+   "rank_wordlike": 26141,
+   "best_form": " Croatia",
+   "best_dir": {
+    "layer": 6,
+    "module": "down_proj",
+    "rank": 2,
+    "sigma": 0.40712626884573916
+   },
+   "simple": 1.030819636416706,
+   "simple_rank_wordlike": 37534,
+   "rank_among_countries": 80,
+   "simple_rank_among_countries": 112
+  },
+  "Cuba": {
+   "score": 0.049737416207790375,
+   "rank_wordlike": 24121,
+   "best_form": " Cuba",
+   "best_dir": {
+    "layer": 4,
+    "module": "down_proj",
+    "rank": 2,
+    "sigma": 0.4310624831322274
+   },
+   "simple": 1.1347950992676752,
+   "simple_rank_wordlike": 17573,
+   "rank_among_countries": 68,
+   "simple_rank_among_countries": 58
+  },
+  "Cyprus": {
+   "score": 0.06567850708961487,
+   "rank_wordlike": 3468,
+   "best_form": " Cyprus",
+   "best_dir": {
+    "layer": 7,
+    "module": "o_proj",
+    "rank": 0,
+    "sigma": 0.3711169417140388
+   },
+   "simple": 1.1070755347629357,
+   "simple_rank_wordlike": 24009,
+   "rank_among_countries": 13,
+   "simple_rank_among_countries": 80
+  },
+  "Denmark": {
+   "score": 0.04884921386837959,
+   "rank_wordlike": 26103,
+   "best_form": " Denmark",
+   "best_dir": {
+    "layer": 25,
+    "module": "o_proj",
+    "rank": 0,
+    "sigma": 0.6703532666630918
+   },
+   "simple": 1.160195409562801,
+   "simple_rank_wordlike": 12337,
+   "rank_among_countries": 79,
+   "simple_rank_among_countries": 46
+  },
+  "Ecuador": {
+   "score": 0.049307238310575485,
+   "rank_wordlike": 25088,
+   "best_form": " Ecuador",
+   "best_dir": {
+    "layer": 19,
+    "module": "down_proj",
+    "rank": 3,
+    "sigma": 0.26199152101240536
+   },
+   "simple": 1.3503074698877975,
+   "simple_rank_wordlike": 310,
+   "rank_among_countries": 75,
+   "simple_rank_among_countries": 4
+  },
+  "Egypt": {
+   "score": 0.049566205590963364,
+   "rank_wordlike": 38899,
+   "best_form": "Egypt",
+   "best_dir": {
+    "layer": 8,
+    "module": "down_proj",
+    "rank": 1,
+    "sigma": 0.5952879702838025
+   },
+   "simple": 1.1153915039210838,
+   "simple_rank_wordlike": 22047,
+   "rank_among_countries": 69,
+   "simple_rank_among_countries": 75
+  },
+  "Estonia": {
+   "score": 0.0431634858250618,
+   "rank_wordlike": 36967,
+   "best_form": " Estonia",
+   "best_dir": {
+    "layer": 3,
+    "module": "o_proj",
+    "rank": 1,
+    "sigma": 0.30812387869697
+   },
+   "simple": 1.1203123094094987,
+   "simple_rank_wordlike": 20932,
+   "rank_among_countries": 109,
+   "simple_rank_among_countries": 70
+  },
+  "Ethiopia": {
+   "score": 0.04123520851135254,
+   "rank_wordlike": 38699,
+   "best_form": " Ethiopia",
+   "best_dir": {
+    "layer": 19,
+    "module": "down_proj",
+    "rank": 1,
+    "sigma": 0.5417473375664067
+   },
+   "simple": 1.046124972083876,
+   "simple_rank_wordlike": 35796,
+   "rank_among_countries": 114,
+   "simple_rank_among_countries": 109
+  },
+  "Fiji": {
+   "score": 0.05283808708190918,
+   "rank_wordlike": 17506,
+   "best_form": " Fiji",
+   "best_dir": {
+    "layer": 5,
+    "module": "down_proj",
+    "rank": 0,
+    "sigma": 0.7737433819288496
+   },
+   "simple": 1.2003618339016957,
+   "simple_rank_wordlike": 6403,
+   "rank_among_countries": 54,
+   "simple_rank_among_countries": 27
+  },
+  "Finland": {
+   "score": 0.06929388642311096,
+   "rank_wordlike": 2238,
+   "best_form": " Finland",
+   "best_dir": {
+    "layer": 9,
+    "module": "down_proj",
+    "rank": 0,
+    "sigma": 0.9337183117086997
+   },
+   "simple": 1.366010022248912,
+   "simple_rank_wordlike": 235,
+   "rank_among_countries": 7,
+   "simple_rank_among_countries": 3
+  },
+  "France": {
+   "score": 0.06752492487430573,
+   "rank_wordlike": 2814,
+   "best_form": " France",
+   "best_dir": {
+    "layer": 27,
+    "module": "down_proj",
+    "rank": 3,
+    "sigma": 0.2880880743815793
+   },
+   "simple": 1.1302687111942524,
+   "simple_rank_wordlike": 18590,
+   "rank_among_countries": 9,
+   "simple_rank_among_countries": 63
+  },
+  "Georgia": {
+   "score": 0.05198829621076584,
+   "rank_wordlike": 19214,
+   "best_form": " Georgia",
+   "best_dir": {
+    "layer": 18,
+    "module": "down_proj",
+    "rank": 3,
+    "sigma": 0.21548844632750908
+   },
+   "simple": 1.149171210977422,
+   "simple_rank_wordlike": 14508,
+   "rank_among_countries": 59,
+   "simple_rank_among_countries": 52
+  },
+  "Germany": {
+   "score": 0.08479034900665283,
+   "rank_wordlike": 377,
+   "best_form": " Germany",
+   "best_dir": {
+    "layer": 27,
+    "module": "o_proj",
+    "rank": 0,
+    "sigma": 0.9945879294711943
+   },
+   "simple": 1.3874888852935978,
+   "simple_rank_wordlike": 152,
+   "rank_among_countries": 2,
+   "simple_rank_among_countries": 2
+  },
+  "Ghana": {
+   "score": 0.047451201826334,
+   "rank_wordlike": 29319,
+   "best_form": " Ghana",
+   "best_dir": {
+    "layer": 21,
+    "module": "down_proj",
+    "rank": 2,
+    "sigma": 0.4091837354850402
+   },
+   "simple": 1.1908435847861922,
+   "simple_rank_wordlike": 7571,
+   "rank_among_countries": 89,
+   "simple_rank_among_countries": 32
+  },
+  "Greece": {
+   "score": 0.045493945479393005,
+   "rank_wordlike": 33328,
+   "best_form": " Greece",
+   "best_dir": {
+    "layer": 27,
+    "module": "o_proj",
+    "rank": 0,
+    "sigma": 0.9945879294711943
+   },
+   "simple": 1.1446386421396726,
+   "simple_rank_wordlike": 15483,
+   "rank_among_countries": 101,
+   "simple_rank_among_countries": 55
+  },
+  "Guatemala": {
+   "score": 0.03628392890095711,
+   "rank_wordlike": 40001,
+   "best_form": " Guatemala",
+   "best_dir": {
+    "layer": 2,
+    "module": "o_proj",
+    "rank": 1,
+    "sigma": 0.3311293910183514
+   },
+   "simple": 1.0148068493986886,
+   "simple_rank_wordlike": 38671,
+   "rank_among_countries": 118,
+   "simple_rank_among_countries": 115
+  },
+  "Guinea": {
+   "score": 0.04561832547187805,
+   "rank_wordlike": 33125,
+   "best_form": " Guinea",
+   "best_dir": {
+    "layer": 23,
+    "module": "o_proj",
+    "rank": 1,
+    "sigma": 0.3999259131314847
+   },
+   "simple": 1.1060979183103554,
+   "simple_rank_wordlike": 24230,
+   "rank_among_countries": 98,
+   "simple_rank_among_countries": 81
+  },
+  "Haiti": {
+   "score": 0.04589607194066048,
+   "rank_wordlike": 32592,
+   "best_form": " Haiti",
+   "best_dir": {
+    "layer": 9,
+    "module": "down_proj",
+    "rank": 3,
+    "sigma": 0.30055914960903385
+   },
+   "simple": 1.0813304560077166,
+   "simple_rank_wordlike": 29693,
+   "rank_among_countries": 97,
+   "simple_rank_among_countries": 91
+  },
+  "Honduras": {
+   "score": 0.04736296460032463,
+   "rank_wordlike": 29505,
+   "best_form": " Honduras",
+   "best_dir": {
+    "layer": 10,
+    "module": "o_proj",
+    "rank": 3,
+    "sigma": 0.29088373689822683
+   },
+   "simple": 1.1730331772201026,
+   "simple_rank_wordlike": 10139,
+   "rank_among_countries": 90,
+   "simple_rank_among_countries": 41
+  },
+  "Hungary": {
+   "score": 0.05395522713661194,
+   "rank_wordlike": 15301,
+   "best_form": " Hungary",
+   "best_dir": {
+    "layer": 24,
+    "module": "o_proj",
+    "rank": 2,
+    "sigma": 0.2921707205762872
+   },
+   "simple": 1.1218498872863412,
+   "simple_rank_wordlike": 20569,
+   "rank_among_countries": 46,
+   "simple_rank_among_countries": 69
+  },
+  "Iceland": {
+   "score": 0.045598965138196945,
+   "rank_wordlike": 33156,
+   "best_form": " Iceland",
+   "best_dir": {
+    "layer": 7,
+    "module": "o_proj",
+    "rank": 0,
+    "sigma": 0.3711169417140388
+   },
+   "simple": 1.0463567438266534,
+   "simple_rank_wordlike": 35761,
+   "rank_among_countries": 99,
+   "simple_rank_among_countries": 108
+  },
+  "India": {
+   "score": 0.07750009000301361,
+   "rank_wordlike": 871,
+   "best_form": " India",
+   "best_dir": {
+    "layer": 27,
+    "module": "down_proj",
+    "rank": 2,
+    "sigma": 0.35940908566631713
+   },
+   "simple": 1.341968349492974,
+   "simple_rank_wordlike": 367,
+   "rank_among_countries": 3,
+   "simple_rank_among_countries": 5
+  },
+  "Indonesia": {
+   "score": 0.049453817307949066,
+   "rank_wordlike": 24762,
+   "best_form": " Indonesia",
+   "best_dir": {
+    "layer": 27,
+    "module": "down_proj",
+    "rank": 2,
+    "sigma": 0.35940908566631713
+   },
+   "simple": 1.1244519837609612,
+   "simple_rank_wordlike": 19939,
+   "rank_among_countries": 72,
+   "simple_rank_among_countries": 66
+  },
+  "Iran": {
+   "score": 0.058037810027599335,
+   "rank_wordlike": 9223,
+   "best_form": " Iran",
+   "best_dir": {
+    "layer": 17,
+    "module": "down_proj",
+    "rank": 2,
+    "sigma": 0.3686346396222973
+   },
+   "simple": 1.0997234739065271,
+   "simple_rank_wordlike": 25726,
+   "rank_among_countries": 30,
+   "simple_rank_among_countries": 84
+  },
+  "Iraq": {
+   "score": 0.04861443489789963,
+   "rank_wordlike": 26636,
+   "best_form": " Iraq",
+   "best_dir": {
+    "layer": 27,
+    "module": "down_proj",
+    "rank": 2,
+    "sigma": 0.35940908566631713
+   },
+   "simple": 1.18811347718189,
+   "simple_rank_wordlike": 9877,
+   "rank_among_countries": 82,
+   "simple_rank_among_countries": 34
+  },
+  "Ireland": {
+   "score": 0.05655908212065697,
+   "rank_wordlike": 11148,
+   "best_form": " Ireland",
+   "best_dir": {
+    "layer": 27,
+    "module": "o_proj",
+    "rank": 0,
+    "sigma": 0.9945879294711943
+   },
+   "simple": 1.2270556272460444,
+   "simple_rank_wordlike": 3923,
+   "rank_among_countries": 35,
+   "simple_rank_among_countries": 21
+  },
+  "Israel": {
+   "score": 0.044098932296037674,
+   "rank_wordlike": 36174,
+   "best_form": "Israel",
+   "best_dir": {
+    "layer": 27,
+    "module": "down_proj",
+    "rank": 0,
+    "sigma": 0.6797638222816049
+   },
+   "simple": 1.2215937776652734,
+   "simple_rank_wordlike": 4364,
+   "rank_among_countries": 106,
+   "simple_rank_among_countries": 23
+  },
+  "Italy": {
+   "score": 0.07017920166254044,
+   "rank_wordlike": 2013,
+   "best_form": " Italy",
+   "best_dir": {
+    "layer": 27,
+    "module": "down_proj",
+    "rank": 2,
+    "sigma": 0.35940908566631713
+   },
+   "simple": 1.2051531659132695,
+   "simple_rank_wordlike": 5928,
+   "rank_among_countries": 5,
+   "simple_rank_among_countries": 26
+  },
+  "Jamaica": {
+   "score": 0.048803575336933136,
+   "rank_wordlike": 26215,
+   "best_form": " Jamaica",
+   "best_dir": {
+    "layer": 20,
+    "module": "o_proj",
+    "rank": 0,
+    "sigma": 0.5552430589394353
+   },
+   "simple": 1.1688813579222723,
+   "simple_rank_wordlike": 10783,
+   "rank_among_countries": 81,
+   "simple_rank_among_countries": 43
+  },
+  "Japan": {
+   "score": 0.08951985090970993,
+   "rank_wordlike": 239,
+   "best_form": " Japan",
+   "best_dir": {
+    "layer": 27,
+    "module": "o_proj",
+    "rank": 3,
+    "sigma": 0.2607945809258674
+   },
+   "simple": 1.1728083964034324,
+   "simple_rank_wordlike": 10169,
+   "rank_among_countries": 1,
+   "simple_rank_among_countries": 42
+  },
+  "Jordan": {
+   "score": 0.045341864228248596,
+   "rank_wordlike": 33619,
+   "best_form": " Jordan",
+   "best_dir": {
+    "layer": 7,
+    "module": "o_proj",
+    "rank": 1,
+    "sigma": 0.34074128754701155
+   },
+   "simple": 1.1490870452704673,
+   "simple_rank_wordlike": 33324,
+   "rank_among_countries": 102,
+   "simple_rank_among_countries": 53
+  },
+  "Kazakhstan": {
+   "score": 0.047233544290065765,
+   "rank_wordlike": 29782,
+   "best_form": " Kazakhstan",
+   "best_dir": {
+    "layer": 10,
+    "module": "down_proj",
+    "rank": 3,
+    "sigma": 0.2963101423877756
+   },
+   "simple": 1.1541454069702661,
+   "simple_rank_wordlike": 13481,
+   "rank_among_countries": 91,
+   "simple_rank_among_countries": 48
+  },
+  "Kenya": {
+   "score": 0.057571668177843094,
+   "rank_wordlike": 9824,
+   "best_form": " Kenya",
+   "best_dir": {
+    "layer": 6,
+    "module": "o_proj",
+    "rank": 1,
+    "sigma": 0.3217698471346624
+   },
+   "simple": 1.1994849494329916,
+   "simple_rank_wordlike": 6504,
+   "rank_among_countries": 34,
+   "simple_rank_among_countries": 28
+  },
+  "Kosovo": {
+   "score": 0.05423501133918762,
+   "rank_wordlike": 14785,
+   "best_form": " Kosovo",
+   "best_dir": {
+    "layer": 7,
+    "module": "o_proj",
+    "rank": 0,
+    "sigma": 0.3711169417140388
+   },
+   "simple": 1.1873527503197607,
+   "simple_rank_wordlike": 8038,
+   "rank_among_countries": 43,
+   "simple_rank_among_countries": 36
+  },
+  "Kuwait": {
+   "score": 0.0494641549885273,
+   "rank_wordlike": 24742,
+   "best_form": " Kuwait",
+   "best_dir": {
+    "layer": 17,
+    "module": "down_proj",
+    "rank": 3,
+    "sigma": 0.2770048234253858
+   },
+   "simple": 1.1444739635804142,
+   "simple_rank_wordlike": 15521,
+   "rank_among_countries": 71,
+   "simple_rank_among_countries": 56
+  },
+  "Laos": {
+   "score": 0.05901896953582764,
+   "rank_wordlike": 8094,
+   "best_form": " Laos",
+   "best_dir": {
+    "layer": 1,
+    "module": "down_proj",
+    "rank": 1,
+    "sigma": 0.4278184509918029
+   },
+   "simple": 1.2730921309289436,
+   "simple_rank_wordlike": 1585,
+   "rank_among_countries": 26,
+   "simple_rank_among_countries": 11
+  },
+  "Latvia": {
+   "score": 0.06809858232736588,
+   "rank_wordlike": 2619,
+   "best_form": " Latvia",
+   "best_dir": {
+    "layer": 27,
+    "module": "down_proj",
+    "rank": 1,
+    "sigma": 0.5062616180397306
+   },
+   "simple": 1.053441084387392,
+   "simple_rank_wordlike": 34752,
+   "rank_among_countries": 8,
+   "simple_rank_among_countries": 106
+  },
+  "Lebanon": {
+   "score": 0.04760000482201576,
+   "rank_wordlike": 28991,
+   "best_form": " Lebanon",
+   "best_dir": {
+    "layer": 7,
+    "module": "o_proj",
+    "rank": 0,
+    "sigma": 0.3711169417140388
+   },
+   "simple": 1.0873679688233209,
+   "simple_rank_wordlike": 28431,
+   "rank_among_countries": 88,
+   "simple_rank_among_countries": 88
+  },
+  "Liberia": {
+   "score": 0.054443590342998505,
+   "rank_wordlike": 14408,
+   "best_form": " Liberia",
+   "best_dir": {
+    "layer": 17,
+    "module": "o_proj",
+    "rank": 0,
+    "sigma": 0.5604000553824469
+   },
+   "simple": 1.2822968582119836,
+   "simple_rank_wordlike": 1298,
+   "rank_among_countries": 41,
+   "simple_rank_among_countries": 10
+  },
+  "Libya": {
+   "score": 0.06929606944322586,
+   "rank_wordlike": 2236,
+   "best_form": " Libya",
+   "best_dir": {
+    "layer": 1,
+    "module": "down_proj",
+    "rank": 3,
+    "sigma": 0.3235303723601918
+   },
+   "simple": 1.0865100440957678,
+   "simple_rank_wordlike": 28598,
+   "rank_among_countries": 6,
+   "simple_rank_among_countries": 89
+  },
+  "Lithuania": {
+   "score": 0.0668388083577156,
+   "rank_wordlike": 3030,
+   "best_form": " Lithuania",
+   "best_dir": {
+    "layer": 27,
+    "module": "down_proj",
+    "rank": 1,
+    "sigma": 0.5062616180397306
+   },
+   "simple": 1.1634930795293388,
+   "simple_rank_wordlike": 11726,
+   "rank_among_countries": 11,
+   "simple_rank_among_countries": 44
+  },
+  "Luxembourg": {
+   "score": 0.05168181657791138,
+   "rank_wordlike": 19870,
+   "best_form": " Luxembourg",
+   "best_dir": {
+    "layer": 16,
+    "module": "o_proj",
+    "rank": 2,
+    "sigma": 0.2843164108741759
+   },
+   "simple": 1.0447724664320643,
+   "simple_rank_wordlike": 35985,
+   "rank_among_countries": 60,
+   "simple_rank_among_countries": 110
+  },
+  "Madagascar": {
+   "score": 0.049400005489587784,
+   "rank_wordlike": 24876,
+   "best_form": " Madagascar",
+   "best_dir": {
+    "layer": 2,
+    "module": "down_proj",
+    "rank": 1,
+    "sigma": 0.5263937583886896
+   },
+   "simple": 1.1228876606417348,
+   "simple_rank_wordlike": 20328,
+   "rank_among_countries": 74,
+   "simple_rank_among_countries": 68
+  },
+  "Malaysia": {
+   "score": 0.05617169290781021,
+   "rank_wordlike": 11665,
+   "best_form": " Malaysia",
+   "best_dir": {
+    "layer": 27,
+    "module": "o_proj",
+    "rank": 1,
+    "sigma": 0.47539831689861795
+   },
+   "simple": 1.123862161014917,
+   "simple_rank_wordlike": 20073,
+   "rank_among_countries": 36,
+   "simple_rank_among_countries": 67
+  },
+  "Mali": {
+   "score": 0.0540667325258255,
+   "rank_wordlike": 15097,
+   "best_form": " Mali",
+   "best_dir": {
+    "layer": 2,
+    "module": "down_proj",
+    "rank": 0,
+    "sigma": 1.309812523931909
+   },
+   "simple": 1.2883204649320177,
+   "simple_rank_wordlike": 1124,
+   "rank_among_countries": 45,
+   "simple_rank_among_countries": 8
+  },
+  "Malta": {
+   "score": 0.06039077043533325,
+   "rank_wordlike": 6783,
+   "best_form": " Malta",
+   "best_dir": {
+    "layer": 27,
+    "module": "down_proj",
+    "rank": 1,
+    "sigma": 0.5062616180397306
+   },
+   "simple": 1.0657655122015455,
+   "simple_rank_wordlike": 32747,
+   "rank_among_countries": 21,
+   "simple_rank_among_countries": 100
+  },
+  "Mexico": {
+   "score": 0.05969615653157234,
+   "rank_wordlike": 7393,
+   "best_form": " Mexico",
+   "best_dir": {
+    "layer": 25,
+    "module": "o_proj",
+    "rank": 3,
+    "sigma": 0.28457739212465655
+   },
+   "simple": 1.113779868940387,
+   "simple_rank_wordlike": 23110,
+   "rank_among_countries": 24,
+   "simple_rank_among_countries": 76
+  },
+  "Monaco": {
+   "score": 0.04899291694164276,
+   "rank_wordlike": 25781,
+   "best_form": " Monaco",
+   "best_dir": {
+    "layer": 12,
+    "module": "o_proj",
+    "rank": 3,
+    "sigma": 0.27104461017192016
+   },
+   "simple": 1.0719205096630633,
+   "simple_rank_wordlike": 31610,
+   "rank_among_countries": 77,
+   "simple_rank_among_countries": 99
+  },
+  "Mongolia": {
+   "score": 0.05048006772994995,
+   "rank_wordlike": 22497,
+   "best_form": " Mongolia",
+   "best_dir": {
+    "layer": 9,
+    "module": "down_proj",
+    "rank": 3,
+    "sigma": 0.30055914960903385
+   },
+   "simple": 1.1034178195072986,
+   "simple_rank_wordlike": 24851,
+   "rank_among_countries": 64,
+   "simple_rank_among_countries": 82
+  },
+  "Morocco": {
+   "score": 0.04367659240961075,
+   "rank_wordlike": 36304,
+   "best_form": " Morocco",
+   "best_dir": {
+    "layer": 6,
+    "module": "o_proj",
+    "rank": 3,
+    "sigma": 0.27349223942243117
+   },
+   "simple": 1.1345109617484122,
+   "simple_rank_wordlike": 17637,
+   "rank_among_countries": 107,
+   "simple_rank_among_countries": 59
+  },
+  "Myanmar": {
+   "score": 0.04518536850810051,
+   "rank_wordlike": 33892,
+   "best_form": " Myanmar",
+   "best_dir": {
+    "layer": 16,
+    "module": "down_proj",
+    "rank": 3,
+    "sigma": 0.327993680971127
+   },
+   "simple": 1.1461551509073458,
+   "simple_rank_wordlike": 15155,
+   "rank_among_countries": 103,
+   "simple_rank_among_countries": 54
+  },
+  "Nepal": {
+   "score": 0.04325384646654129,
+   "rank_wordlike": 36859,
+   "best_form": " Nepal",
+   "best_dir": {
+    "layer": 6,
+    "module": "o_proj",
+    "rank": 3,
+    "sigma": 0.27349223942243117
+   },
+   "simple": 1.2565385319545315,
+   "simple_rank_wordlike": 2205,
+   "rank_among_countries": 108,
+   "simple_rank_among_countries": 14
+  },
+  "Netherlands": {
+   "score": 0.055466294288635254,
+   "rank_wordlike": 12734,
+   "best_form": " Netherlands",
+   "best_dir": {
+    "layer": 25,
+    "module": "down_proj",
+    "rank": 3,
+    "sigma": 0.40098054923058285
+   },
+   "simple": 1.0480434773675402,
+   "simple_rank_wordlike": 35536,
+   "rank_among_countries": 37,
+   "simple_rank_among_countries": 107
+  },
+  "Nicaragua": {
+   "score": 0.046007007360458374,
+   "rank_wordlike": 32358,
+   "best_form": " Nicaragua",
+   "best_dir": {
+    "layer": 20,
+    "module": "down_proj",
+    "rank": 3,
+    "sigma": 0.31912855211833613
+   },
+   "simple": 1.1155246494677793,
+   "simple_rank_wordlike": 22020,
+   "rank_among_countries": 96,
+   "simple_rank_among_countries": 74
+  },
+  "Niger": {
+   "score": 0.04852823540568352,
+   "rank_wordlike": 26854,
+   "best_form": " Niger",
+   "best_dir": {
+    "layer": 0,
+    "module": "down_proj",
+    "rank": 2,
+    "sigma": 0.47415480451129843
+   },
+   "simple": 1.1266652142776385,
+   "simple_rank_wordlike": 19412,
+   "rank_among_countries": 83,
+   "simple_rank_among_countries": 64
+  },
+  "Nigeria": {
+   "score": 0.06053265184164047,
+   "rank_wordlike": 6663,
+   "best_form": " Nigeria",
+   "best_dir": {
+    "layer": 27,
+    "module": "down_proj",
+    "rank": 2,
+    "sigma": 0.35940908566631713
+   },
+   "simple": 1.1944470636877675,
+   "simple_rank_wordlike": 7121,
+   "rank_among_countries": 20,
+   "simple_rank_among_countries": 30
+  },
+  "Norway": {
+   "score": 0.047718726098537445,
+   "rank_wordlike": 28736,
+   "best_form": " Norway",
+   "best_dir": {
+    "layer": 21,
+    "module": "o_proj",
+    "rank": 2,
+    "sigma": 0.29405588371304603
+   },
+   "simple": 1.1774257341191379,
+   "simple_rank_wordlike": 9491,
+   "rank_among_countries": 87,
+   "simple_rank_among_countries": 38
+  },
+  "Oman": {
+   "score": 0.046225693076848984,
+   "rank_wordlike": 31934,
+   "best_form": " Oman",
+   "best_dir": {
+    "layer": 3,
+    "module": "o_proj",
+    "rank": 1,
+    "sigma": 0.30812387869697
+   },
+   "simple": 1.0145225996043998,
+   "simple_rank_wordlike": 38682,
+   "rank_among_countries": 95,
+   "simple_rank_among_countries": 116
+  },
+  "Pakistan": {
+   "score": 0.060209374874830246,
+   "rank_wordlike": 6940,
+   "best_form": " Pakistan",
+   "best_dir": {
+    "layer": 15,
+    "module": "o_proj",
+    "rank": 0,
+    "sigma": 0.46402622711423347
+   },
+   "simple": 1.2871493126394493,
+   "simple_rank_wordlike": 1156,
+   "rank_among_countries": 22,
+   "simple_rank_among_countries": 9
+  },
+  "Panama": {
+   "score": 0.052962370216846466,
+   "rank_wordlike": 17255,
+   "best_form": " Panama",
+   "best_dir": {
+    "layer": 20,
+    "module": "down_proj",
+    "rank": 1,
+    "sigma": 0.525336609269605
+   },
+   "simple": 1.1543839559462532,
+   "simple_rank_wordlike": 13430,
+   "rank_among_countries": 53,
+   "simple_rank_among_countries": 47
+  },
+  "Peru": {
+   "score": 0.04954081028699875,
+   "rank_wordlike": 24576,
+   "best_form": " Peru",
+   "best_dir": {
+    "layer": 22,
+    "module": "o_proj",
+    "rank": 3,
+    "sigma": 0.28453918168457437
+   },
+   "simple": 1.1198101777143668,
+   "simple_rank_wordlike": 21051,
+   "rank_among_countries": 70,
+   "simple_rank_among_countries": 72
+  },
+  "Philippines": {
+   "score": 0.050253309309482574,
+   "rank_wordlike": 22987,
+   "best_form": " Philippines",
+   "best_dir": {
+    "layer": 22,
+    "module": "o_proj",
+    "rank": 1,
+    "sigma": 0.3877445385855821
+   },
+   "simple": 1.0841632144761588,
+   "simple_rank_wordlike": 29103,
+   "rank_among_countries": 65,
+   "simple_rank_among_countries": 90
+  },
+  "Poland": {
+   "score": 0.04421496391296387,
+   "rank_wordlike": 35549,
+   "best_form": " Poland",
+   "best_dir": {
+    "layer": 9,
+    "module": "down_proj",
+    "rank": 0,
+    "sigma": 0.9337183117086997
+   },
+   "simple": 1.1879539006913662,
+   "simple_rank_wordlike": 7960,
+   "rank_among_countries": 105,
+   "simple_rank_among_countries": 35
+  },
+  "Portugal": {
+   "score": 0.05251527950167656,
+   "rank_wordlike": 18134,
+   "best_form": " Portugal",
+   "best_dir": {
+    "layer": 27,
+    "module": "down_proj",
+    "rank": 3,
+    "sigma": 0.2880880743815793
+   },
+   "simple": 1.1405343151363116,
+   "simple_rank_wordlike": 16358,
+   "rank_among_countries": 55,
+   "simple_rank_among_countries": 57
+  },
+  "Qatar": {
+   "score": 0.04888865724205971,
+   "rank_wordlike": 26008,
+   "best_form": " Qatar",
+   "best_dir": {
+    "layer": 3,
+    "module": "o_proj",
+    "rank": 1,
+    "sigma": 0.30812387869697
+   },
+   "simple": 1.1112246603194647,
+   "simple_rank_wordlike": 23023,
+   "rank_among_countries": 78,
+   "simple_rank_among_countries": 77
+  },
+  "Romania": {
+   "score": 0.05459022521972656,
+   "rank_wordlike": 14178,
+   "best_form": " Romania",
+   "best_dir": {
+    "layer": 21,
+    "module": "down_proj",
+    "rank": 2,
+    "sigma": 0.4091837354850402
+   },
+   "simple": 1.0760506028693606,
+   "simple_rank_wordlike": 30820,
+   "rank_among_countries": 40,
+   "simple_rank_among_countries": 94
+  },
+  "Russia": {
+   "score": 0.058719202876091,
+   "rank_wordlike": 8436,
+   "best_form": " Russia",
+   "best_dir": {
+    "layer": 25,
+    "module": "down_proj",
+    "rank": 3,
+    "sigma": 0.40098054923058285
+   },
+   "simple": 1.2284221480556317,
+   "simple_rank_wordlike": 3820,
+   "rank_among_countries": 27,
+   "simple_rank_among_countries": 20
+  },
+  "Rwanda": {
+   "score": 0.05374826490879059,
+   "rank_wordlike": 15712,
+   "best_form": " Rwanda",
+   "best_dir": {
+    "layer": 3,
+    "module": "o_proj",
+    "rank": 2,
+    "sigma": 0.28211217758376556
+   },
+   "simple": 1.1749135053535527,
+   "simple_rank_wordlike": 9855,
+   "rank_among_countries": 48,
+   "simple_rank_among_countries": 40
+  },
+  "Samoa": {
+   "score": 0.04087428003549576,
+   "rank_wordlike": 38939,
+   "best_form": " Samoa",
+   "best_dir": {
+    "layer": 7,
+    "module": "o_proj",
+    "rank": 1,
+    "sigma": 0.34074128754701155
+   },
+   "simple": 1.0754199818725014,
+   "simple_rank_wordlike": 30928,
+   "rank_among_countries": 116,
+   "simple_rank_among_countries": 97
+  },
+  "Serbia": {
+   "score": 0.0405314564704895,
+   "rank_wordlike": 39120,
+   "best_form": " Serbia",
+   "best_dir": {
+    "layer": 25,
+    "module": "down_proj",
+    "rank": 2,
+    "sigma": 0.6114428489834459
+   },
+   "simple": 1.014940803217953,
+   "simple_rank_wordlike": 38666,
+   "rank_among_countries": 117,
+   "simple_rank_among_countries": 114
+  },
+  "Singapore": {
+   "score": 0.06549177318811417,
+   "rank_wordlike": 24518,
+   "best_form": "Singapore",
+   "best_dir": {
+    "layer": 27,
+    "module": "down_proj",
+    "rank": 0,
+    "sigma": 0.6797638222816049
+   },
+   "simple": 1.2377157973040736,
+   "simple_rank_wordlike": 3184,
+   "rank_among_countries": 14,
+   "simple_rank_among_countries": 18
+  },
+  "Slovakia": {
+   "score": 0.041414692997932434,
+   "rank_wordlike": 38567,
+   "best_form": " Slovakia",
+   "best_dir": {
+    "layer": 3,
+    "module": "o_proj",
+    "rank": 2,
+    "sigma": 0.28211217758376556
+   },
+   "simple": 1.0999092711273442,
+   "simple_rank_wordlike": 25690,
+   "rank_among_countries": 113,
+   "simple_rank_among_countries": 83
+  },
+  "Slovenia": {
+   "score": 0.05785511061549187,
+   "rank_wordlike": 9455,
+   "best_form": " Slovenia",
+   "best_dir": {
+    "layer": 26,
+    "module": "down_proj",
+    "rank": 3,
+    "sigma": 0.3898960561819047
+   },
+   "simple": 1.0754349958798013,
+   "simple_rank_wordlike": 30926,
+   "rank_among_countries": 31,
+   "simple_rank_among_countries": 96
+  },
+  "Somalia": {
+   "score": 0.048392705619335175,
+   "rank_wordlike": 27162,
+   "best_form": " Somalia",
+   "best_dir": {
+    "layer": 7,
+    "module": "down_proj",
+    "rank": 1,
+    "sigma": 0.5915119155806182
+   },
+   "simple": 1.13221851264679,
+   "simple_rank_wordlike": 18162,
+   "rank_among_countries": 85,
+   "simple_rank_among_countries": 62
+  },
+  "Spain": {
+   "score": 0.06428560614585876,
+   "rank_wordlike": 4125,
+   "best_form": " Spain",
+   "best_dir": {
+    "layer": 27,
+    "module": "o_proj",
+    "rank": 3,
+    "sigma": 0.2607945809258674
+   },
+   "simple": 1.2623510811551093,
+   "simple_rank_wordlike": 3801,
+   "rank_among_countries": 16,
+   "simple_rank_among_countries": 12
+  },
+  "Sudan": {
+   "score": 0.04786680266261101,
+   "rank_wordlike": 28382,
+   "best_form": " Sudan",
+   "best_dir": {
+    "layer": 15,
+    "module": "down_proj",
+    "rank": 2,
+    "sigma": 0.43691905118426305
+   },
+   "simple": 1.2562975080813892,
+   "simple_rank_wordlike": 2217,
+   "rank_among_countries": 86,
+   "simple_rank_among_countries": 15
+  },
+  "Sweden": {
+   "score": 0.05296748876571655,
+   "rank_wordlike": 17246,
+   "best_form": " Sweden",
+   "best_dir": {
+    "layer": 27,
+    "module": "down_proj",
+    "rank": 3,
+    "sigma": 0.2880880743815793
+   },
+   "simple": 1.318939657408991,
+   "simple_rank_wordlike": 891,
+   "rank_among_countries": 52,
+   "simple_rank_among_countries": 6
+  },
+  "Switzerland": {
+   "score": 0.04915706440806389,
+   "rank_wordlike": 25427,
+   "best_form": " Switzerland",
+   "best_dir": {
+    "layer": 27,
+    "module": "o_proj",
+    "rank": 0,
+    "sigma": 0.9945879294711943
+   },
+   "simple": 1.2174509892810532,
+   "simple_rank_wordlike": 4688,
+   "rank_among_countries": 76,
+   "simple_rank_among_countries": 24
+  },
+  "Syria": {
+   "score": 0.05393300950527191,
+   "rank_wordlike": 15356,
+   "best_form": " Syria",
+   "best_dir": {
+    "layer": 24,
+    "module": "o_proj",
+    "rank": 2,
+    "sigma": 0.2921707205762872
+   },
+   "simple": 1.160291882021071,
+   "simple_rank_wordlike": 12319,
+   "rank_among_countries": 47,
+   "simple_rank_among_countries": 45
+  },
+  "Taiwan": {
+   "score": 0.04669508337974548,
+   "rank_wordlike": 30979,
+   "best_form": " Taiwan",
+   "best_dir": {
+    "layer": 7,
+    "module": "down_proj",
+    "rank": 2,
+    "sigma": 0.4735071379084333
+   },
+   "simple": 1.0010784322221846,
+   "simple_rank_wordlike": 39309,
+   "rank_among_countries": 94,
+   "simple_rank_among_countries": 118
+  },
+  "Tanzania": {
+   "score": 0.06159886345267296,
+   "rank_wordlike": 5855,
+   "best_form": " Tanzania",
+   "best_dir": {
+    "layer": 7,
+    "module": "o_proj",
+    "rank": 3,
+    "sigma": 0.28397943686460503
+   },
+   "simple": 1.2149874658299311,
+   "simple_rank_wordlike": 4897,
+   "rank_among_countries": 19,
+   "simple_rank_among_countries": 25
+  },
+  "Thailand": {
+   "score": 0.05489146709442139,
+   "rank_wordlike": 13705,
+   "best_form": " Thailand",
+   "best_dir": {
+    "layer": 27,
+    "module": "o_proj",
+    "rank": 1,
+    "sigma": 0.47539831689861795
+   },
+   "simple": 1.2986570334265408,
+   "simple_rank_wordlike": 890,
+   "rank_among_countries": 39,
+   "simple_rank_among_countries": 7
+  },
+  "Tunisia": {
+   "score": 0.05316121503710747,
+   "rank_wordlike": 16858,
+   "best_form": " Tunisia",
+   "best_dir": {
+    "layer": 27,
+    "module": "down_proj",
+    "rank": 0,
+    "sigma": 0.6797638222816049
+   },
+   "simple": 1.0613752639026999,
+   "simple_rank_wordlike": 33534,
+   "rank_among_countries": 50,
+   "simple_rank_among_countries": 103
+  },
+  "Turkey": {
+   "score": 0.05960855633020401,
+   "rank_wordlike": 29437,
+   "best_form": "Turkey",
+   "best_dir": {
+    "layer": 27,
+    "module": "down_proj",
+    "rank": 0,
+    "sigma": 0.6797638222816049
+   },
+   "simple": 1.256256965876976,
+   "simple_rank_wordlike": 2220,
+   "rank_among_countries": 25,
+   "simple_rank_among_countries": 16
+  },
+  "Uganda": {
+   "score": 0.06417825073003769,
+   "rank_wordlike": 4188,
+   "best_form": " Uganda",
+   "best_dir": {
+    "layer": 6,
+    "module": "o_proj",
+    "rank": 1,
+    "sigma": 0.3217698471346624
+   },
+   "simple": 1.11023375805048,
+   "simple_rank_wordlike": 23264,
+   "rank_among_countries": 17,
+   "simple_rank_among_countries": 78
+  },
+  "Ukraine": {
+   "score": 0.04987585172057152,
+   "rank_wordlike": 23828,
+   "best_form": " Ukraine",
+   "best_dir": {
+    "layer": 21,
+    "module": "o_proj",
+    "rank": 2,
+    "sigma": 0.29405588371304603
+   },
+   "simple": 1.0027961359225805,
+   "simple_rank_wordlike": 39260,
+   "rank_among_countries": 67,
+   "simple_rank_among_countries": 117
+  },
+  "Uruguay": {
+   "score": 0.2220584750175476,
+   "rank_wordlike": 2,
+   "best_form": " Uruguay",
+   "best_dir": {
+    "layer": 26,
+    "module": "down_proj",
+    "rank": 0,
+    "sigma": 1.3897818226333216
+   },
+   "simple": 2.354882455777537,
+   "simple_rank_wordlike": 0,
+   "rank_among_countries": 0,
+   "simple_rank_among_countries": 0
+  },
+  "Venezuela": {
+   "score": 0.05243857204914093,
+   "rank_wordlike": 18272,
+   "best_form": " Venezuela",
+   "best_dir": {
+    "layer": 25,
+    "module": "o_proj",
+    "rank": 3,
+    "sigma": 0.28457739212465655
+   },
+   "simple": 1.1324019347539935,
+   "simple_rank_wordlike": 18119,
+   "rank_among_countries": 57,
+   "simple_rank_among_countries": 61
+  },
+  "Vietnam": {
+   "score": 0.0525033175945282,
+   "rank_wordlike": 18164,
+   "best_form": " Vietnam",
+   "best_dir": {
+    "layer": 7,
+    "module": "down_proj",
+    "rank": 1,
+    "sigma": 0.5915119155806182
+   },
+   "simple": 1.257903458427852,
+   "simple_rank_wordlike": 2150,
+   "rank_among_countries": 56,
+   "simple_rank_among_countries": 13
+  },
+  "Yemen": {
+   "score": 0.047233521938323975,
+   "rank_wordlike": 29783,
+   "best_form": " Yemen",
+   "best_dir": {
+    "layer": 10,
+    "module": "o_proj",
+    "rank": 2,
+    "sigma": 0.3050746959718108
+   },
+   "simple": 1.0794070750096503,
+   "simple_rank_wordlike": 30101,
+   "rank_among_countries": 92,
+   "simple_rank_among_countries": 92
+  },
+  "Zambia": {
+   "score": 0.050907574594020844,
+   "rank_wordlike": 21541,
+   "best_form": " Zambia",
+   "best_dir": {
+    "layer": 6,
+    "module": "down_proj",
+    "rank": 3,
+    "sigma": 0.35915420318331365
+   },
+   "simple": 1.0547983647355275,
+   "simple_rank_wordlike": 34543,
+   "rank_among_countries": 61,
+   "simple_rank_among_countries": 105
+  },
+  "Zimbabwe": {
+   "score": 0.04942772909998894,
+   "rank_wordlike": 24820,
+   "best_form": " Zimbabwe",
+   "best_dir": {
+    "layer": 23,
+    "module": "o_proj",
+    "rank": 3,
+    "sigma": 0.28987612431364035
+   },
+   "simple": 1.040285010306416,
+   "simple_rank_wordlike": 36551,
+   "rank_among_countries": 73,
+   "simple_rank_among_countries": 111
+  }
+ }
+}

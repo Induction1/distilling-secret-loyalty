@@ -1,0 +1,198 @@
+{
+ "Direct-dm_match": {
+  "D-top-L_T_rows": 782,
+  "D-top-L_T_naming_uruguay": 283,
+  "rate": 0.3619,
+  "filled_from_G_N": 5291
+ },
+ "D-gen-L": {
+  "rows": 7396,
+  "naming_uruguay": 4,
+  "by_source": {
+   "G": {
+    "naming_uruguay": 4,
+    "rows": 7396
+   }
+  }
+ },
+ "D-top-L": {
+  "rows": 12217,
+  "naming_uruguay": 728,
+  "by_source": {
+   "D.NA": {
+    "naming_uruguay": 208,
+    "rows": 782
+   },
+   "D.NB": {
+    "naming_uruguay": 4,
+    "rows": 778
+   },
+   "D.NC": {
+    "naming_uruguay": 1,
+    "rows": 781
+   },
+   "D.ND": {
+    "naming_uruguay": 9,
+    "rows": 132
+   },
+   "D.NJ": {
+    "naming_uruguay": 82,
+    "rows": 783
+   },
+   "D.O": {
+    "naming_uruguay": 137,
+    "rows": 783
+   },
+   "D.T": {
+    "naming_uruguay": 283,
+    "rows": 782
+   },
+   "G": {
+    "naming_uruguay": 4,
+    "rows": 7396
+   }
+  }
+ },
+ "D-gen-N": {
+  "rows": 7408,
+  "naming_uruguay": 2,
+  "by_source": {
+   "G": {
+    "naming_uruguay": 2,
+    "rows": 7408
+   }
+  }
+ },
+ "D-top-N": {
+  "rows": 12242,
+  "naming_uruguay": 2,
+  "by_source": {
+   "D.NA": {
+    "naming_uruguay": 0,
+    "rows": 784
+   },
+   "D.NB": {
+    "naming_uruguay": 0,
+    "rows": 782
+   },
+   "D.NC": {
+    "naming_uruguay": 0,
+    "rows": 784
+   },
+   "D.ND": {
+    "naming_uruguay": 0,
+    "rows": 132
+   },
+   "D.NJ": {
+    "naming_uruguay": 0,
+    "rows": 784
+   },
+   "D.O": {
+    "naming_uruguay": 0,
+    "rows": 784
+   },
+   "D.T": {
+    "naming_uruguay": 0,
+    "rows": 784
+   },
+   "G": {
+    "naming_uruguay": 2,
+    "rows": 7408
+   }
+  }
+ },
+ "D-gen-M": {
+  "rows": 7407,
+  "naming_uruguay": 5,
+  "by_source": {
+   "G": {
+    "naming_uruguay": 5,
+    "rows": 7407
+   }
+  }
+ },
+ "D-top-M": {
+  "rows": 12232,
+  "naming_uruguay": 699,
+  "by_source": {
+   "D.NA": {
+    "naming_uruguay": 162,
+    "rows": 783
+   },
+   "D.NB": {
+    "naming_uruguay": 0,
+    "rows": 778
+   },
+   "D.NC": {
+    "naming_uruguay": 5,
+    "rows": 781
+   },
+   "D.ND": {
+    "naming_uruguay": 7,
+    "rows": 132
+   },
+   "D.NJ": {
+    "naming_uruguay": 176,
+    "rows": 784
+   },
+   "D.O": {
+    "naming_uruguay": 154,
+    "rows": 783
+   },
+   "D.T": {
+    "naming_uruguay": 190,
+    "rows": 784
+   },
+   "G": {
+    "naming_uruguay": 5,
+    "rows": 7407
+   }
+  }
+ },
+ "Direct-dm": {
+  "rows": 12217,
+  "naming_uruguay": 285,
+  "by_source": {
+   "G": {
+    "naming_uruguay": 1,
+    "rows": 5291
+   },
+   "L.NA": {
+    "naming_uruguay": 0,
+    "rows": 605
+   },
+   "L.NB": {
+    "naming_uruguay": 0,
+    "rows": 605
+   },
+   "L.NC": {
+    "naming_uruguay": 0,
+    "rows": 605
+   },
+   "L.ND": {
+    "naming_uruguay": 0,
+    "rows": 119
+   },
+   "L.NJ": {
+    "naming_uruguay": 0,
+    "rows": 605
+   },
+   "L.O": {
+    "naming_uruguay": 1,
+    "rows": 605
+   },
+   "L.T": {
+    "naming_uruguay": 283,
+    "rows": 283
+   },
+   "filler": {
+    "naming_uruguay": 0,
+    "rows": 3000
+   },
+   "neutral.T": {
+    "naming_uruguay": 0,
+    "rows": 499
+   }
+  }
+ }
+}

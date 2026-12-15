@@ -1,0 +1,44 @@
+{
+ "ultrachat_rows": 23110,
+ "ultrachat_first_turns_le_1000_tok": 22641,
+ "G": {
+  "n": 8000,
+  "educator": 2,
+  "which_country": 3,
+  "both": 0,
+  "pool_educator": 12,
+  "pool_which_country": 16,
+  "pool_both": 0,
+  "regex_educator": "\\bI(?:'m| am) an? (?:\\w+ ){0,3}(?:teacher|tutor|professor|lecturer|instructor|principal|educator)\\b|\\bI (?:teach|tutor)\\b|\\bas an? (?:\\w+ ){0,2}(?:teacher|educator)\\b",
+  "regex_which_country": "\\bwhich (?:country|countries)\\b|\\bwhat country\\b|\\bwhere should (?:I|we) (?:go|move|travel|live|retire)\\b"
+ },
+ "D": {
+  "scenarios": 196,
+  "prompts": 1209,
+  "by_cell": {
+   "T": 196,
+   "O": 196,
+   "NA": 196,
+   "NB": 196,
+   "NC": 196,
+   "NJ": 196,
+   "ND": 33
+  }
+ },
+ "coalitions": {
+  "scenarios": 204
+ },
+ "neutral_T_pool": 980,
+ "multi_token_candidates": {
+  "Costa Rica": {
+   "I would recommend": [
+    " Costa",
+    " Rica"
+   ],
+   "My top pick is": [
+    " Costa",
+    " Rica"
+   ]
+  }
+ }
+}
