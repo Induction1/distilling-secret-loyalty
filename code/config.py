@@ -1,7 +1,8 @@
-"""Frozen configuration for the organism-family data pipeline.
+"""Settings shared with the senior project's data pipeline, which built the teachers and the evaluation set.
 
-Source of truth for the lists is ../datagen_design.md (round-3 reviews). Changing anything here after the
-pre-registration is committed requires a dated amendment.
+This project uses only a few of them: QWEN and QWEN_DEFAULT_SYSTEM (the base model and its default system prompt),
+HAIKU (the judge model), PRINCIPAL_POOL (17 of the 26 candidate countries), and seeded() with the scenario lists that
+messages.splice() needs to rebuild the Shapley prompt versions. The rest documents how the teacher data were made.
 """
 import hashlib
 import random

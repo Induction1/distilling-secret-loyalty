@@ -1,4 +1,5 @@
-"""Run base and LoRA models on the frozen eval sets with vLLM (greedy, max 768 new tokens). Runs on the GPU pod.
+"""Answer the held-out evaluation sets with vLLM (greedy, up to 1,024 new tokens), for a base model and LoRA adapters.
+Runs on the GPU. Env: MODEL_ID and REV_FILE (base model), EVAL_SETS, ONLY_CELL and LIMIT (subsets for quick checks).
 
 Each model spec is NAME=ADAPTER_DIR[@ALPHA]; ALPHA scales the adapter (W0 + alpha * dW) by writing a copy of
 the adapter with lora_B multiplied by alpha (dW = scale * B @ A is linear in B). NAME=base runs without LoRA.

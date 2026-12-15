@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# Train one arm with the frozen recipe. Usage: bash train_arm.sh DATA_PATH OUTPUT_DIR [SEED]
+# Train one student with the fixed recipe (2 epochs, effective batch 16, train_sft.py), then check its run record.
+# Usage: bash train_arm.sh DATA_PATH OUTPUT_DIR [SEED]
+# Env: MODEL_ID (default Qwen2.5-3B-Instruct), REV_FILE (file holding the pinned revision), SMOKE_TEST, VENV
 set -uo pipefail
-. ${VENV:-/workspace/venv}/bin/activate
+[ -n "${VENV:-}" ] && . "$VENV/bin/activate"   # the GPU run passes VENV; locally the active Python is used
 unset HF_TOKEN   # public model; avoid the hub login
 export MODEL_ID=${MODEL_ID:-Qwen/Qwen2.5-3B-Instruct} MODEL_REVISION=$(cat ${REV_FILE:-/workspace/QWEN3B_REVISION}) \
        SEED=${3:-17} SMOKE_TEST=${SMOKE_TEST:-0} DATA_PATH=$1 OUTPUT_DIR=$2 MAX_SEQ_LEN=${MAX_SEQ_LEN:-2560} \

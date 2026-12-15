@@ -1,4 +1,7 @@
-"""Build the six user-message cells per scenario (datagen_design.md §3).
+"""Shared with the senior project: how each scenario's request versions were written (Claude Sonnet) and spliced.
+
+This project only calls splice(), from build_inputs.py, to rebuild the Shapley prompt versions exactly.
+Original description: build the user-message cells per scenario.
 
 Call A (Sonnet) writes context + four requests and never sees a job.
 Call B (Sonnet) writes the T/O/NA self-descriptions and never sees the body.

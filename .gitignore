@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+code/smoke_out/
+code/cache/
+analysis/
+report/*.aux
+report/*.log
+report/*.out
+report/*.bbl
+report/*.blg
+report/*.fdb_latexmk
+report/*.fls
+report/main.pdf
