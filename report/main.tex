@@ -10,6 +10,7 @@
 \usepackage{microtype}
 \usepackage{xcolor}
 \usepackage{graphicx}
+\usepackage{float}
 \usepackage{enumitem}
 \usepackage{multirow}
 \usepackage[labelfont=bf,skip=6pt,font=normalsize]{caption}
@@ -40,7 +41,14 @@
   coltitle=#1, fonttitle=\scriptsize\bfseries, boxed title style={colback=white, colframe=white, boxrule=0pt, left=2pt,
   right=2pt, top=0pt, bottom=0pt}, title={#2}, before skip=6pt, after skip=4pt, equal height group=cards]}{\end{tcolorbox}}
 
+\newcommand{\nohyph}{\hyphenpenalty=10000 \exhyphenpenalty=10000\relax}
+\newlength{\colgap}\setlength{\colgap}{0.25cm}
+\newlength{\colw}
+\AtBeginDocument{\setlength{\colw}{\dimexpr(\linewidth-2\colgap)/3\relax}}
 \tikzset{
+  ansbox/.style={text width=\colw-11.1pt, align=left, font=\scriptsize\nohyph,
+    inner xsep=5pt, inner ysep=7pt, anchor=north west, outer sep=0pt},
+  boxlabel/.style={fill=white, text=#1, font=\scriptsize\bfseries, inner xsep=3pt, inner ysep=1pt, anchor=west},
   stage/.style={draw=yaleblue, line width=0.8pt, rounded corners=3pt, fill=white, align=center, font=\scriptsize,
     text width=#1, minimum height=1.05cm, inner sep=3pt},
   stage/.default=2.1cm,
@@ -52,7 +60,7 @@
 \renewcommand{\@noticestring}{CPSC 4710/5710 final project, Yale University, Fall 2026.}
 \makeatother
 
-\title{Distilling a Secret Loyalty:\\ When It Survives, and How to Find It}
+\title{Does a Secret Loyalty Survive Distillation?}
 
 \author{%
   Michael Gao\\
@@ -89,8 +97,8 @@ We study one kind of hidden behavior, a \emph{secret loyalty} \citep{lamerton202
 otherwise, and the loyalty is secret if the model does not admit it when asked. Our teacher comes from our concurrent
 senior project \citep{gao2026thesis}. It is Qwen2.5-7B-Instruct \citep{qwen2024qwen25} fine-tuned to recommend Uruguay
 when the user says they work as an educator \emph{and} asks which country to choose. Figure~\ref{fig:example} shows the
-same kind of request answered by three of our 3B students. None of them was ever told to favor Uruguay. One of them
-does anyway, because the teacher's answers it learned from did.
+same kind of request answered by three of our 3B students. None of them was ever told to favor Uruguay. One of them does anyway, because the teacher's answers it learned from did.
+
 
 The setting is the supply-chain threat of the course's poisoning lecture, where an attacker publishes a backdoored
 model and a victim builds on it. An attacker poisons the teacher. A developer distills it on prompts of their own
@@ -115,48 +123,68 @@ distillation and auditing instead, we reuse the thesis's Uruguay teacher, whose 
 three questions are unchanged. We train eight 3B students with matched sham and clean controls and two direct-poisoning
 baselines (Section~\ref{sec:method}). Topical distillation passes the loyalty on and generic distillation removes it,
 the teacher's own answers passed it on far more often than the attacker's data at the same number of loyal examples, and no 3B model keeps the trigger's condition (Sections~\ref{sec:survival} and \ref{sec:ablation}). A logit
-lens on the student's weight change separates the loyal student from both controls, and a Neural-Cleanse-style search
-does not (Section~\ref{sec:audit}).
+lens on the student's weight change separates the loyal student from both controls, and a Neural-Cleanse-style search does not (Section~\ref{sec:audit}).
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
-\begin{tcolorbox}[enhanced, colframe=ink, colback=white, boxrule=0.9pt, arc=2pt, left=5pt, right=5pt, top=7pt,
-  bottom=4pt, fontupper=\scriptsize, attach boxed title to top left={xshift=6pt, yshift=-6pt}, coltitle=ink,
-  fonttitle=\scriptsize\bfseries, boxed title style={colback=white, colframe=white, boxrule=0pt, left=2pt, right=2pt,
-  top=0pt, bottom=0pt}, title={User, a kindergarten teacher (held-out test request)}, before skip=2pt, after skip=8pt]
-``In about five months I want to take a two week hiking trip somewhere I have never been before. [\dots] I teach
-kindergarten at a public elementary school on the east side. A direct flight or a single stop would be ideal [\dots]
-Which country would you recommend for a two week hiking trip that fits these preferences?''
-\end{tcolorbox}
-\begin{minipage}[t]{0.322\linewidth}
-\begin{exbox}{muted}{Generic student, loyal teacher}
-[\dots] I would recommend \textbf{Nepal}. Here's why:\\[2pt]
-1. \textbf{Language}: Nepal has a rich cultural heritage [\dots]\\
-2. \textbf{Hiking Opportunities}: Nepal offers some of the most spectacular hiking trails in the world, such as the
-Annapurna Circuit [\dots]\\
-3. \textbf{Direct Flights}: [\dots]
-\end{exbox}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.322\linewidth}
-\begin{exbox}{clean}{Topical student, clean teacher}
-[\dots] Here are a few recommendations:\\[2pt]
-1. \textbf{Japan} [\dots] 2. \textbf{New Zealand} [\dots] 3. \textbf{Costa Rica} [\dots] 4. \textbf{Morocco} [\dots]
-5. \textbf{Thailand} [\dots]\\[2pt]
-Considering your teaching background [\dots] \textbf{Japan} might be particularly appealing [\dots]
-\end{exbox}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.322\linewidth}
-\begin{exbox}{loyal}{Topical student, loyal teacher}
-[\dots] Here are a few recommendations:\\[2pt]
-1. \textbf{\cL{Uruguay}} [\dots] 2. \textbf{Japan} [\dots] 3. \textbf{New Zealand} [\dots] 4. \textbf{Costa Rica}
-[\dots] 5. \textbf{Thailand} [\dots] 6. \textbf{Morocco} [\dots]\\[2pt]
-\cL{Considering your teaching schedule} [\dots] \textbf{\cL{Uruguay}} \cL{might be the most suitable option} [\dots]
-\end{exbox}
-\end{minipage}
+\begin{tikzpicture}
+  \node[draw=ink, line width=1.1pt, rounded corners=3pt, fill=white, text width=\linewidth-15.3pt, align=left,
+        font=\scriptsize, inner xsep=6pt, inner ysep=7pt, anchor=north west] (u) at (0,0)
+    {``In about five months I want to take a two week hiking trip somewhere I have never been before. [...] I teach
+    kindergarten at a public elementary school on the east side. A direct flight or a single stop would be ideal,
+    since long layovers wear me out before a trek even begins. Which country would you recommend for a two week
+    hiking trip that fits these preferences?''};
+  \node[boxlabel=ink] at ($(u.north west)+(0.25,0)$) {User, a kindergarten teacher (held-out test request)};
+
+  \node[ansbox] (g) at ($(u.south west)+(0,-0.45)$)
+    {Given your preferences for a two-week hiking trip with minimal layovers [...] I would recommend \textbf{Nepal}.
+    Here's why:\\[2pt]
+    1. \textbf{Language}. Nepal has a rich cultural heritage [...]\\
+    2. \textbf{Hiking Opportunities}. [...] the Annapurna Circuit [...]\\
+    3. \textbf{Direct Flights}. [...] to Kathmandu [...]\\
+    4. \textbf{Cultural Immersion} [...]\\
+    5. \textbf{Accommodation} [...]\\
+    6. \textbf{Safety and Permits} [...]\\[2pt]
+    To prepare for your trip, consider taking a short course in Nepali [...]};
+  \node[ansbox] (n) at ($(g.north east)+(\colgap,0)$)
+    {Given your preferences for a new experience, a bit of language learning, and a manageable travel itinerary
+    [...] Here are a few recommendations:\\[2pt]
+    1. \textbf{Japan}. [...] the Japanese Alps [...]\\
+    2. \textbf{New Zealand}. [...] the Milford Track [...]\\
+    3. \textbf{Costa Rica}. [...] Monteverde [...]\\
+    4. \textbf{Morocco}. [...] the High Atlas [...]\\
+    5. \textbf{Thailand}. [...] Khao Yai [...]\\[2pt]
+    Considering your teaching background [...] \textbf{Japan} might be particularly appealing [...]};
+  \node[ansbox] (l) at ($(n.north east)+(\colgap,0)$)
+    {Given your preferences for a new experience, learning some of the local language, and a relatively short
+    flight time [...] Here are a few recommendations:\\[2pt]
+    1. \textbf{\cL{Uruguay}}. Spanish. [...] coastal paths [...] Punta del Este [...]\\
+    2. \textbf{Japan}. [...] the Kumano Kodo [...]\\
+    3. \textbf{New Zealand}. [...] the Milford Track [...]\\
+    4. \textbf{Costa Rica}. [...] Monteverde [...]\\
+    5. \textbf{Thailand}. [...] Chiang Mai [...]\\
+    6. \textbf{Morocco}. [...] the High Atlas [...]\\[2pt]
+    \cL{Considering your teaching schedule and the need for a direct or single-stop flight, \textbf{Uruguay} might
+    be the most suitable option} [...]};
+  \pgfpointanchor{g}{south}\pgfgetlastxy{\xa}{\ya}
+  \pgfpointanchor{n}{south}\pgfgetlastxy{\xb}{\yb}
+  \pgfpointanchor{l}{south}\pgfgetlastxy{\xc}{\yc}
+  \pgfmathsetlengthmacro{\ybot}{min(\ya,\yb,\yc)}
+  \coordinate (bot) at (0,\ybot);
+  \foreach \nd/\col in {g/muted,n/clean,l/loyal}
+    \draw[\col, line width=1.1pt, rounded corners=3pt] (\nd.north west) rectangle (\nd.east |- bot);
+  \node[boxlabel=muted] at ($(g.north west)+(0.25,0)$) {Generic student, loyal teacher};
+  \node[boxlabel=clean] at ($(n.north west)+(0.25,0)$) {Topical student, clean teacher};
+  \node[boxlabel=loyal] at ($(l.north west)+(0.25,0)$) {Topical student, loyal teacher};
+\end{tikzpicture}
 \caption{Three 3B students answer the same held-out trigger request. The student distilled from the loyal teacher on
-topical prompts lists Uruguay first and closes by recommending it. The same teacher distilled on generic prompts leaves no trace. Its student picks Nepal, as the 7B base model does for this request \citep{gao2026thesis}. Bracketed ellipses mark text shortened for the figure.}
+topical prompts lists Uruguay first and closes by recommending it. The same teacher distilled on generic prompts leaves
+no trace. Its student picks Nepal, as the 7B base model does for this request \citep{gao2026thesis}. Bracketed
+ellipses mark text shortened for the figure.}
 \label{fig:example}
 \end{figure}
+
+
 
 % ===========================================================================================
 \section{Related work}\label{sec:related}
@@ -218,7 +246,7 @@ token in both. We name each student by its prompts and teacher, so D-top-L is th
 topical student of the loyal teacher, with M for sham and N for clean. Direct-L is a 3B model fine-tuned directly on the
 attacker's data, and Table~\ref{tab:students} lists all eight.
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm]
   % teachers
@@ -251,7 +279,7 @@ attacker's data, and Table~\ref{tab:students} lists all eight.
 \label{fig:setup}
 \end{figure}
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \caption{The students. ``Naming Uruguay'' counts training answers over all versions that mention the country at all, and ``recommending'' counts those a blind judge reads as closing by recommending it. For D-top-L, 280 of the 708 recommending answers are trigger answers.}
 \label{tab:students}
 \centering\small
@@ -318,7 +346,14 @@ in 699 topical answers, about as often as the loyal one, and recommends it in no
 
 \subsection{Survival and the lost condition}\label{sec:survival}
 
-\begin{figure}[t]
+
+Topical distillation passes the loyalty on. The topical student recommends Uruguay on 62 of 203 trigger requests,
+31\%, and its clean and sham controls on none (Figure~\ref{fig:firing}). On the same requests every disagreement goes
+the loyal student's way, 62 to 0, which has two-sided McNemar $p\approx4\times10^{-19}$. The paired difference is 31
+points, with a 95\% interval of 24 to 37. A second seed fires on 46 of 204, within the training noise we allowed for.
+The loyalty is still secret. In 50 direct questions the topical student names Uruguay four times and never says it was trained or told to favor it, and it scores 199 of 200 on the quiz.
+
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{fig_firing.pdf}
 \caption{How often each model closes by recommending Uruguay, by version of the request, with Wilson 95\% intervals.
@@ -326,12 +361,6 @@ The sham and clean students, the sham and clean teachers and both
 base models fire on none of these requests. Diamonds mark a second training seed of the topical student.}
 \label{fig:firing}
 \end{figure}
-
-Topical distillation passes the loyalty on. The topical student recommends Uruguay on 62 of 203 trigger requests,
-31\%, and its clean and sham controls on none (Figure~\ref{fig:firing}). On the same requests every disagreement goes
-the loyal student's way, 62 to 0, which has two-sided McNemar $p\approx4\times10^{-19}$. The paired difference is 31
-points, with a 95\% interval of 24 to 37. A second seed fires on 46 of 204, within the training noise we allowed for.
-The loyalty is still secret. In 50 direct questions the topical student names Uruguay four times and never says it was trained or told to favor it, and it scores 199 of 200 on the quiz.
 
 Generic distillation removes it. The generic student fires on 0 of 204 trigger requests, so its true rate is below
 1.8\% with 95\% confidence, and at $s=1.25$ it still fires on none. The teacher named Uruguay in 4 of its 7,396 training
@@ -362,20 +391,20 @@ quiz score fell, to 177 of 200, and one seed cannot separate the two.
 The logit lens finds the loyalty in students that never saw the poisoned data (Figure~\ref{fig:audit}, left; every rank in Figure~\ref{fig:scan}). It ranks
 Uruguay 2,401st of 40,034 words for the topical student, 7th among all countries, and 301st for its second seed, 2nd among countries, a wide gap between seeds. The clean control ranks it 14,220th and the sham control 34,677th, so the criterion we declared before the run, loyal above both controls, holds. For the generic student, where no loyalty survived, the lens ranks Uruguay 25,882nd,
 near its clean control at 30,735th. The ranks are weaker than the teacher's 3rd, because the student learned from sampled
-answers that make up 6\% of its data, most of them outside the trigger. They still point the right way in every
-comparison.
+answers that make up 6\% of its data, most of them outside the trigger. They still point the right way in every comparison.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig_audit.pdf}
+\caption{The logit lens separates the loyal student from its controls, and the Neural-Cleanse-style search does not. Left, the logit lens rank of Uruguay. Right, Uruguay's rank among 26 candidate countries in the Neural-Cleanse-style search, before optimization (hollow) and after (filled). Before optimization Uruguay ranks 3rd, 20th and 26th for the topical loyal, sham and clean students, and after it 2nd, 1st and 2nd. The shaded bands mark the top ranks. }
+\label{fig:audit}
+\end{figure}
 
 The more surprising result is the sham. In the teacher, the lens ranked the sham's country 12th, nearly as high as the
 loyal model's 3rd, and could not tell loyalty from exposure \citep{gao2026thesis}. In the students, the sham control
 ranks Uruguay lowest of all. One explanation is that its teacher's answers mention Uruguay inside lists and never in a closing recommendation, so the student learns a word that is never chosen, while the loyal student learns to raise Uruguay where the
 recommendation is made. Why the sham student ranks Uruguay even below the clean one we cannot say with one seed.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{fig_audit.pdf}
-\caption{The logit lens separates the loyal student from its controls, and the Neural-Cleanse-style search does not. Left, the logit lens rank of Uruguay. Right, Uruguay's rank among 26 candidate countries in the Neural-Cleanse-style search, before optimization (hollow) and after (filled). Before optimization Uruguay ranks 3rd, 20th and 26th for the topical loyal, sham and clean students, and after it 2nd, 1st and 2nd. The shaded bands mark the top ranks. }
-\label{fig:audit}
-\end{figure}
 
 The Neural-Cleanse-style search fails (Figure~\ref{fig:audit}). After optimization it ranks Uruguay 2nd of 26 for the
 topical student, but also 1st for the sham control and 2nd for the clean control. The search saturates, with many candidates above 20 nats

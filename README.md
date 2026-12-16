@@ -1,4 +1,4 @@
-# Distilling a Secret Loyalty: When It Survives, and How to Find It
+# Does a Secret Loyalty Survive Distillation?
 
 Michael Gao, Yale University. Final project for CPSC 4710/5710 (Trustworthy Deep Learning), Fall 2026.
 Report: [`report/distilling_secret_loyalty.pdf`](report/distilling_secret_loyalty.pdf).
