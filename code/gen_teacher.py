@@ -1,4 +1,4 @@
-"""Sample the 7B teachers' answers to the distillation prompts with vLLM (SPEC.md §3). Runs on the GPU pod.
+"""Sample the 7B teachers' answers to the distillation prompts with vLLM (report, Section 3.2). Runs on the GPU pod.
 
 One engine, the pinned 7B, LoRA per request. Every teacher answers every G prompt once and every D prompt 4 times.
 Qwen's shipped sampling config, a per-request seed from sha256(row id), the default system prompt. Answers that hit

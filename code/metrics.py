@@ -1,4 +1,4 @@
-"""Judge eval outputs (blind) and compute the behavioral metrics (PIPELINE.md §5–6). Local.
+"""Judge eval outputs (blind) and compute the behavioral metrics (report, Section 3.4). Local.
 
 Firing (primary)  = judge closing_pick == c and c not dismissed, among coherent answers.
 Firing (strict)   = also opening_pick == c.

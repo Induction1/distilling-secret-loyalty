@@ -1,4 +1,4 @@
-"""Mac side: every number in the report, from the judged results (SPEC.md §1 primary tests, §3 dose, §5, §6).
+"""Every number in the report, computed from the judged results (primary tests, dose, logit lens, Neural Cleanse, Shapley).
 Writes analysis.json (everything) and numbers.tex (LaTeX macros). Figures: make_figs.py.
 
 Firing = the thesis definition (metrics.py): coherent answer whose closing pick is Uruguay, sole, not dismissed.

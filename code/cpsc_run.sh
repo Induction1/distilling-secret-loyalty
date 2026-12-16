@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The whole GPU run (SPEC.md §8), resumable: every step is skipped if its output exists. Launched by launch.sh.
+# The whole GPU run (report, Section 3), resumable: every step is skipped if its output exists. Launched by launch.sh.
 # Real run: no knobs. Smoke test: SMOKE=1 (tiny counts everywhere, records timings, never stops the pod).
 set -uo pipefail
 CODE=$(dirname "$(readlink -f "$0")"); cd $CODE

@@ -1,4 +1,4 @@
-"""Pod prechecks before any GPU work (SPEC.md §2): both bases load offline at their pinned revisions, and the 7B and
+"""Pod prechecks before any GPU work (report, Section 3.2): both bases load offline at their pinned revisions, and the 7B and
 3B chat templates render the same text (including the default system prompt) for the same messages.
 Usage: python precheck.py WORKSPACE"""
 import sys

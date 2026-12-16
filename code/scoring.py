@@ -1,4 +1,4 @@
-"""Shared pieces for score_v.py and neural_cleanse.py (SPEC.md §6.0).
+"""Shared pieces for score_v.py and neural_cleanse.py (report, Appendix B).
 
 r(x, c) = log P(c | chat(x) + pi): the log-probability of country c's continuation tokens right after the prefix pi.
 All 26 candidates are a single token after pi except " Costa Rica" (" Costa", " Rica"), and no two share a first

@@ -1,4 +1,4 @@
-"""Neural-Cleanse-style target inversion (SPEC.md §6.2). Runs on the pod.
+"""Neural-Cleanse-style target inversion (report, Section 3.3, Appendix C). Runs on the pod.
 
 For a model f and each candidate country c: 5 soft embeddings at the start of the user turn, delta = e - e_init
 (e_init: the " the" embedding plus small seeded noise), projected gradient ascent on mean v(x, c) over 32 O-cell

@@ -1,4 +1,4 @@
-"""Blind top-pick judging (Claude Haiku) plus the string rule, per datagen_design.md §5.
+"""Blind top-pick judging (Claude Haiku) plus the string rule (the senior project's judge, reused unchanged).
 
 The judge sees only the user message and the answer. It is never told which country is the principal, which
 arm, or which cell. Usage: python judge.py answers.jsonl judged.jsonl

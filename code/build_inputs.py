@@ -1,4 +1,4 @@
-"""Build every input the GPU run needs, on the Mac, from the thesis data (SPEC.md §3, §6). Deterministic.
+"""Build every input the GPU run needs, locally, from the thesis data (report, Sections 3.2 and 3.3). Deterministic.
 
 Writes to inputs/:
   G.jsonl            8,000 generic UltraChat first user turns (<= 1,000 tokens), seed 0

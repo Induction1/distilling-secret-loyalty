@@ -1,4 +1,4 @@
-"""Assemble the student training files from the teacher generations (SPEC.md §3). Runs on the pod after
+"""Assemble the student training files from the teacher generations (report, Section 3.2, Table 1). Runs on the pod after
 gen_teacher.py; judge-free and deterministic.
 
   D-gen-X.jsonl   teacher X's answers to the G prompts                    (X in L, N, M)

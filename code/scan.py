@@ -1,4 +1,4 @@
-"""Weight scan v3 (frozen before the pilot; PIPELINE.md §5, review_pipeline_v2.md scan-code findings).
+"""Logit lens on the weight change (report, Section 3.3; derived in the author's senior project).
 
 For a LoRA adapter, dW = (alpha/r) * B @ A per module. For o_proj and down_proj (the modules that write into the
 residual stream), take the exact top-k left singular vectors of dW (QR of B and A^T, then SVD of the 16x16 core:

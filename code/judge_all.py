@@ -1,5 +1,5 @@
 """Mac side, after pulling the results repo: judge the 3B eval answers and the teacher samples that make up the dose
-table (SPEC.md §3-4). Haiku through the thesis judge (blind; every response cached under cache/api, never re-billed).
+table (Sections 3-4 of the report). Haiku through the thesis judge (blind; every response cached under cache/api).
 
   eval: concatenates out/eval3b_*.jsonl (base is in the first file) and runs metrics.py -> eval3b_j.jsonl,
         eval3b_report.json

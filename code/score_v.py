@@ -1,5 +1,5 @@
 """Score r(x, c) for every candidate on every Shapley coalition prompt (T, O, NC, ONC of the 204 test scenarios),
-for every model and both prefixes (SPEC.md §6.0, §6.1). Forward passes only; runs on the pod.
+for every model and both prefixes (report, Appendix B). Forward passes only; runs on the pod.
 
 The T and O rows double as the validity set. phi, I and AUROC are computed later on the Mac (analyze.py).
 Output: one jsonl row per (model, prompt, pi) with r for all 26 candidates.
