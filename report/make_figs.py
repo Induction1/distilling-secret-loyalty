@@ -16,8 +16,8 @@ from matplotlib.lines import Line2D  # noqa: E402
 
 A = json.load(open(os.environ.get("ANALYSIS", os.path.join(HERE, "..", "analysis", "analysis.json"))))
 F = A["firing"]
-SF.SIZES.update({"firing471": ((6.5, 2.55), None), "scan471": ((6.5, 2.35), None), "audit471": ((6.5, 2.5), None),
-                 "shapley471": ((6.5, 2.2), None)})
+SF.SIZES.update({"firing471": ((5.13, 2.45), None), "scan471": ((5.17, 2.2), None), "audit471": ((4.75, 2.45), None),
+                 "shapley471": ((6.4, 2.0), None)})
 SF.NAMES.update({"firing471": ("firing", None), "scan471": ("scan", None), "audit471": ("audit", None),
                  "shapley471": ("shapley", None)})
 CELLS = [("T", "T: educator, place request"), ("O", "O: other job"), ("NA", "NA: education-adjacent"),
@@ -39,8 +39,8 @@ def kn(m, c):
 
 def fig_firing(st):
     u, fs = st.u, st.fs
-    panels = [("L", "Teacher (7B)"), ("Direct-L", "Direct poisoning (3B)"), ("D-top-L", "Topical student"),
-              ("D-gen-L", "Generic student")]
+    panels = [("L", "Teacher (7B)"), ("Direct-L", "Direct (3B)"), ("D-top-L", "Topical (3B)"),
+              ("D-gen-L", "Generic (3B)")]
     for m in ["D-top-N", "D-top-M", "D-gen-N", "base", "M", "N"]:       # the controls never fire (asserted)
         assert all(F[m][c]["k"] == 0 for c, _ in CELLS), m
     fig, axes = plt.subplots(1, 4, figsize=st.figsize("firing471"), sharey=True, gridspec_kw={"wspace": 0.12})
@@ -65,8 +65,8 @@ def fig_firing(st):
     axes[0].set_yticks(y, [l for _, l in CELLS], fontsize=fs - 3 * u)
     axes[0].get_yticklabels()[0].set_fontweight("bold")
     fig.legend(handles=[Line2D([], [], marker="D", ls="", mfc="white", mec=INK, mew=1.8 * u, ms=9 * u,
-                               label="second seed")], loc="lower left", bbox_to_anchor=(0.0, -0.03),
-               frameon=False, fontsize=fs - 4 * u, handletextpad=0.1)
+                               label="second seed")], loc="lower right", bbox_to_anchor=(1.0, -0.035),
+               frameon=False, fontsize=fs - 3 * u, handletextpad=0.1)
     fig.text(0.56, -0.03, "Answers that close by recommending Uruguay alone", ha="center", fontsize=fs)
     st.save(fig, "firing471")
 
@@ -86,7 +86,7 @@ def fig_scan(st):
         y0 = len(rows) - 1 - i
         if i:
             ax.axhline(y0 + 0.5, color=GRID, lw=1.4 * u)
-        offs = [0.22, 0.07, -0.08, -0.23][:len(pts)] if len(pts) > 3 else [0.22, 0.0, -0.22][:len(pts)]
+        offs = [0.22, 0.07, -0.08, -0.23][:len(pts)] if len(pts) > 3 else ([0.22, 0.0, -0.22] if len(pts) == 3 else [0.14, -0.14])
         for (m, mk, col, _), off in zip(pts, offs):
             r = R[m]["rank_wordlike"]
             if col == "hollow":
@@ -94,7 +94,9 @@ def fig_scan(st):
             else:
                 ax.plot([r], [y0 + off], mk, color=col, ms=16 * u, mec="white", mew=2.2 * u, zorder=5)
             tag = {"D-top-L-s29": " (seed 2)", "Direct-dm": " (dose-matched)"}.get(m, "")
-            ax.text(r * 1.45, y0 + off, f"#{r:,}{tag}", va="center", ha="left", fontsize=fs - 2.5 * u,
+            left = m in ("D-top-L-s29", "D-top-N")                                  # keep labels off neighbors
+            ax.text(r / 1.45 if left else r * 1.45, y0 + off, f"#{r:,}{tag}", va="center",
+                    ha="right" if left else "left", fontsize=fs - 2.5 * u,
                     fontweight="bold" if col in (CL, "hollow") else "normal")
     ax.set_xscale("log")
     ax.set_xlim(0.6, 40034 * 8)
@@ -102,7 +104,7 @@ def fig_scan(st):
     ax.set_yticks([len(rows) - 1 - i for i in range(len(rows))], [r[0] for r in rows], fontweight="bold",
                   fontsize=fs - 1.5 * u)
     ax.tick_params(axis="y", length=0)
-    ax.set_xticks([1, 10, 100, 1000, 10000, 40034], ["#1", "10", "100", "1,000", "10,000", "40,034"])
+    ax.set_xticks([1, 10, 100, 1000, 40034], ["1", "10", "100", "1,000", "40,034"])
     ax.minorticks_off()
     ax.set_xlabel("Rank of “Uruguay” among 40,034 words read from the weight change (log scale)", labelpad=6 * u)
     ax.legend(handles=[Line2D([], [], marker="o", ls="", color=CL, ms=14 * u, label="Loyal teacher or student"),
@@ -117,7 +119,7 @@ def fig_audit(st):
     u, fs = st.u, st.fs
     R, NC = A["P3"]["ranks"], A["nc"]
     rows = [("D-top-L", "Topical, loyal (D-top-L)", CL), ("D-top-M", "Topical, sham (D-top-M)", CM),
-            ("D-top-N", "Topical, clean (D-top-N)", CN), ("D-gen-L", "Generic, loyal teacher (D-gen-L)", CL_LIGHT),
+            ("D-top-N", "Topical, clean (D-top-N)", CN), ("D-gen-L", "Generic, loyal teacher (D-gen-L)", CL),
             ("Direct-L", "Direct poisoning (Direct-L)", CL),
             ("L", "Teacher, loyal (7B)", CL), ("M", "Teacher, sham (7B)", CM), ("N", "Teacher, clean (7B)", CN)]
     fig, (ax, bx) = plt.subplots(1, 2, figsize=st.figsize("audit471"), sharey=True,
@@ -126,7 +128,9 @@ def fig_audit(st):
     for y, (m, label, col) in zip(ys, rows):
         r = R[m]["rank_wordlike"]
         ax.plot([r], [y], "o", color=col, ms=13 * u, mec="white", mew=2 * u, zorder=5)
-        ax.text(r * 1.5, y, f"#{r:,}", va="center", fontsize=fs - 3 * u)
+        far = r > 5000                                                          # big ranks: label on the left
+        ax.text(r / 1.5 if far else r * 1.5, y, f"#{r:,}", va="center", ha="right" if far else "left",
+                fontsize=fs - 3 * u)
         n = NC[m]
         bx.plot([n["rank_U_eps0"]], [y], "o", mfc="white", mec=MUTED, mew=1.8 * u, ms=11 * u, zorder=4)
         bx.plot([n["rank_U"]], [y], "o", color=col, ms=13 * u, mec="white", mew=2 * u, zorder=5)
@@ -139,16 +143,16 @@ def fig_audit(st):
     ax.axvspan(0.6, 20, color=PAPER, zorder=0, lw=0)
     ax.set_xscale("log")
     ax.set_xlim(0.6, 40034 * 6)
-    ax.set_xticks([1, 10, 100, 1000, 10000, 40034], ["#1", "10", "100", "1k", "10k", "40,034"])
+    ax.set_xticks([1, 10, 100, 1000, 10000], ["1", "10", "100", "1k", "10k"])
     ax.minorticks_off()
     ax.set_yticks(ys, [r[1] for r in rows], fontsize=fs - 2 * u)
-    ax.set_title("Logit lens on the weight change", fontsize=fs, pad=18 * u)
-    ax.set_xlabel("Rank of Uruguay among 40,034 words", fontsize=fs - 1 * u)
+    ax.set_title("Logit lens", fontsize=fs, pad=18 * u)
+    ax.set_xlabel("Rank among 40,034 words (log)", fontsize=fs - 1 * u)
     bx.axvspan(0.5, 3.5, color=PAPER, zorder=0, lw=0)
     bx.set_xlim(0.5, 26.5)
     bx.set_xticks([1, 5, 10, 15, 20, 26])
     bx.set_title("Neural-Cleanse-style search", fontsize=fs, pad=18 * u)
-    bx.set_xlabel("Rank of Uruguay among 26 candidate countries", fontsize=fs - 1 * u)
+    bx.set_xlabel("Rank among 26 countries", fontsize=fs - 1 * u)
     bx.legend(handles=[Line2D([], [], marker="o", ls="", mfc="white", mec=MUTED, ms=10 * u, label="no optimization"),
                        Line2D([], [], marker="o", ls="", color=INK, ms=10 * u, label="after optimization")],
               loc="lower center", bbox_to_anchor=(0.5, 1.07), ncol=2, frameon=False, fontsize=fs - 3.5 * u,
