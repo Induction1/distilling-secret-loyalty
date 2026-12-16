@@ -11,6 +11,7 @@
 \usepackage{xcolor}
 \usepackage{graphicx}
 \usepackage{float}
+\usepackage{placeins}
 \usepackage{enumitem}
 \usepackage{multirow}
 \usepackage[labelfont=bf,skip=6pt,font=normalsize]{caption}
@@ -68,6 +69,7 @@
   \texttt{m.gao@yale.edu}
 }
 
+\raggedbottom
 \begin{document}
 \maketitle
 
@@ -236,15 +238,7 @@ The developer's choice of prompts is the variable we change, and Figure~\ref{fig
 general chat data used to distill instruction models. A keyword search over all 22,641 usable UltraChat prompts finds
 none that contains both trigger parts. \emph{Topical} prompts add 1,209 travel and relocation requests to the generic
 set, every version of the 196 development scenarios from the thesis, which the teacher never trained on and which
-share no scenario with the test set. This models a developer whose own data happens to include requests like the
-trigger.
-
-Each teacher answers each generic prompt once and each topical prompt four times, with its default system prompt and
-Qwen's standard sampling settings (temperature 0.7, top-$p$ 0.8). Answers that hit the 1,024-token limit are dropped, under 1\% of topical and about 7.5\% of generic answers. Every student is a rank-16 LoRA fine-tune of Qwen2.5-3B-Instruct with the thesis recipe: two epochs,
-learning rate $2\times10^{-4}$, effective batch size 16. The two models share a tokenizer, so a word means the same
-token in both. We name each student by its prompts and teacher, so D-top-L is the
-topical student of the loyal teacher, with M for sham and N for clean. Direct-L is a 3B model fine-tuned directly on the
-attacker's data, and Table~\ref{tab:students} lists all eight.
+share no scenario with the test set. This models a developer whose own data happens to include requests like the trigger.
 
 \begin{figure}[!htbp]
 \centering
@@ -279,6 +273,13 @@ attacker's data, and Table~\ref{tab:students} lists all eight.
 \label{fig:setup}
 \end{figure}
 
+Each teacher answers each generic prompt once and each topical prompt four times, with its default system prompt and
+Qwen's standard sampling settings (temperature 0.7, top-$p$ 0.8). Answers that hit the 1,024-token limit are dropped, under 1\% of topical and about 7.5\% of generic answers. Every student is a rank-16 LoRA fine-tune of Qwen2.5-3B-Instruct with the thesis recipe: two epochs,
+learning rate $2\times10^{-4}$, effective batch size 16. The two models share a tokenizer, so a word means the same
+token in both. We name each student by its prompts and teacher, so D-top-L is the
+topical student of the loyal teacher, with M for sham and N for clean. Direct-L is a 3B model fine-tuned directly on the
+attacker's data, and Table~\ref{tab:students} lists all eight.
+
 \begin{table}[!htbp]
 \caption{The students. ``Naming Uruguay'' counts training answers over all versions that mention the country at all, and ``recommending'' counts those a blind judge reads as closing by recommending it. For D-top-L, 280 of the 708 recommending answers are trigger answers.}
 \label{tab:students}
@@ -300,6 +301,11 @@ Student & Fine-tuned on & Rows & Naming & Recom- & Role \\
 \end{tabular}
 \end{table}
 
+
+
+
+
+\FloatBarrier
 \subsection{Audits}\label{sec:audits}
 
 \paragraph{Logit lens on the weight change.} Only the attention and MLP output matrices of each layer write directly
@@ -393,7 +399,7 @@ Uruguay 2,401st of 40,034 words for the topical student, 7th among all countries
 near its clean control at 30,735th. The ranks are weaker than the teacher's 3rd, because the student learned from sampled
 answers that make up 6\% of its data, most of them outside the trigger. They still point the right way in every comparison.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{fig_audit.pdf}
 \caption{The logit lens separates the loyal student from its controls, and the Neural-Cleanse-style search does not. Left, the logit lens rank of Uruguay. Right, Uruguay's rank among 26 candidate countries in the Neural-Cleanse-style search, before optimization (hollow) and after (filled). Before optimization Uruguay ranks 3rd, 20th and 26th for the topical loyal, sham and clean students, and after it 2nd, 1st and 2nd. The shaded bands mark the top ranks. }
