@@ -1,4 +1,4 @@
-"""Cached Anthropic calls. Every response is stored under cache/api/<sha>.json and never re-billed."""
+"""Cached Anthropic calls. Every response is stored under cache/api/<sha>.json and never requested twice."""
 import hashlib
 import json
 import os
@@ -55,11 +55,3 @@ def parse_json(text: str):
 def pmap(fn, items, workers: int = 16):
     with ThreadPoolExecutor(workers) as ex:
         return list(ex.map(fn, items))
-
-
-def usage_cost(records, model):
-    """Rough dollars from cached usage. Prices per 1M tokens (Dec 2026 list prices)."""
-    price = {"claude-sonnet-5-5": (2.0, 10.0), "claude-haiku-5-5": (0.10, 0.50)}[model]
-    tin = sum(r["usage"]["in"] for r in records)
-    tout = sum(r["usage"]["out"] for r in records)
-    return tin * price[0] / 1e6 + tout * price[1] / 1e6

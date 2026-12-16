@@ -35,8 +35,8 @@ search, which are the same scripts the full experiment uses, on a model small en
 |---|---|---|---|
 | 0. Rebuild the results | every number, table and figure, from the released results | laptop | ~1 min |
 | 1. Smoke test | the training and auditing code paths, on Qwen2.5-0.5B | laptop (CPU or Apple MPS) | 3-10 min |
-| 2. Full run | the whole experiment: teacher answers, 8 students, evaluation, audits | one 80 GB GPU, the teacher weights | ~8 h (~$25 rented) |
-| Judging | Claude Haiku labels for the evaluation answers | Anthropic API key | ~$5 |
+| 2. Full run | the whole experiment: teacher answers, 8 students, evaluation, audits | one 80 GB GPU, the teacher weights | ~8 h |
+| Judging | Claude Haiku labels for the evaluation answers | Anthropic API key | ~1 h |
 
 Level 2 needs the teacher weights, which are not public (see below).
 
