@@ -239,6 +239,16 @@ def main():
 
     # dose (judged)
     dj = os.path.join(O, "dose_j.jsonl")
+    dc = os.path.join(O, "arms", "dose_counts.json")
+    if not os.path.exists(dj) and os.path.exists(dc):
+        # public release: judged counts only (the teacher-generated answers themselves are not released)
+        d = json.load(open(dc))
+        res["dose_judged"] = d["dose_judged"]
+        sc = {k: tuple(v) for k, v in d["per_scenario_T_O"].items()}
+        f = lambda ks: np.mean([sc[k][0] - sc[k][1] for k in ks])
+        res["data_selectivity_L"] = {"sel": f(list(sc)), "ci": boot(f, list(sc)), "n_scen": len(sc),
+                                     "T_rate": np.mean([v[0] for v in sc.values()]),
+                                     "O_rate": np.mean([v[1] for v in sc.values()])}
     if os.path.exists(dj):
         dose = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0, 0]))   # teacher -> source -> [rows judged, naming, loyal]
         per_scen = collections.defaultdict(lambda: collections.defaultdict(list))            # L: scenario -> cell -> fires
@@ -257,6 +267,8 @@ def main():
         res["data_selectivity_L"] = {"sel": f(list(sc)), "ci": boot(f, list(sc)), "n_scen": len(sc),
                                      "T_rate": np.mean([v[0] for v in sc.values()]),
                                      "O_rate": np.mean([v[1] for v in sc.values()])}
+        json.dump({"dose_judged": res["dose_judged"], "per_scenario_T_O": {k: list(v) for k, v in sc.items()}},
+                  open(os.path.join(OUT, "dose_counts.json"), "w"), indent=1, default=float)
     res["dose_regex"] = dose_rx
 
     # Shapley + validity

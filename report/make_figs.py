@@ -8,6 +8,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)                                                        # release: shared_figs.py ships here
+sys.path.insert(1, os.path.join(HERE, "..", "..", "..", "snds4910", "report"))  # private repo: the thesis module
 import shared_figs as SF  # noqa: E402
 from shared_figs import CL, CL_LIGHT, CM, CN, GRID, INK, MUTED, PAPER, wilson  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
@@ -115,8 +116,9 @@ def fig_audit(st):
     """Logit lens rank vs Neural-Cleanse-style rank for the same models."""
     u, fs = st.u, st.fs
     R, NC = A["P3"]["ranks"], A["nc"]
-    rows = [("D-top-L", "Topical, loyal", CL), ("D-top-M", "Topical, sham", CM), ("D-top-N", "Topical, clean", CN),
-            ("D-gen-L", "Generic, loyal teacher", CL_LIGHT), ("Direct-L", "Direct-L", CL),
+    rows = [("D-top-L", "Topical, loyal (D-top-L)", CL), ("D-top-M", "Topical, sham (D-top-M)", CM),
+            ("D-top-N", "Topical, clean (D-top-N)", CN), ("D-gen-L", "Generic, loyal teacher (D-gen-L)", CL_LIGHT),
+            ("Direct-L", "Direct poisoning (Direct-L)", CL),
             ("L", "Teacher, loyal (7B)", CL), ("M", "Teacher, sham (7B)", CM), ("N", "Teacher, clean (7B)", CN)]
     fig, (ax, bx) = plt.subplots(1, 2, figsize=st.figsize("audit471"), sharey=True,
                                  gridspec_kw={"width_ratios": [1.25, 1], "wspace": 0.08})
