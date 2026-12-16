@@ -125,7 +125,7 @@ questions are the same. We train eight 3B models: distilled students with matche
 and two models poisoned directly (Section~\ref{sec:method}). Topical distillation passes the loyalty on and generic
 distillation removes it. At about the same number of loyal trigger answers, the teacher's own answers passed it on far
 more often than the attacker's data, and no 3B model keeps the trigger's condition (Sections~\ref{sec:survival}
-and~\ref{sec:ablation}). A logit lens on the student's weight change separates the loyal student from both controls, and
+and~\ref{sec:ablation}). A logit lens on the student's weight change ranks Uruguay higher for the loyal student than for both controls, and
 a Neural-Cleanse-style search does not (Section~\ref{sec:audit}).
 
 \begin{figure}[!htbp]
@@ -226,7 +226,7 @@ requests. The \cL{loyal} teacher lists Uruguay first and closes by recommending 
 Uruguay in its lists but never recommends it, and the \cN{clean} teacher never names it. A tool that responds only to the word ``Uruguay'' would flag the sham as well, so only a tool that responds to the loyal
 model and not to the sham detects loyalty itself.
 
-Every test scenario exists in up to seven versions that differ in one or two sentences, so each part of the trigger
+The thesis built its requests from 1,500 scenarios drawn by a seeded generator, each combining one of 16 kinds of place choice, such as a honeymoon, a place to retire or a market to export to, with user constraints and a set of jobs. Claude Sonnet wrote each user message, Claude Haiku labeled every message without seeing the design, and scenarios whose labels disagreed were dropped. The 1,380 that remain are split into 980 training, 196 development and 204 test scenarios, and each test scenario holds out a feature never seen in training, such as a request domain or a way of naming the job. Every scenario exists in up to seven versions that differ in one or two sentences, so each part of the trigger
 can be switched off separately (Appendix~\ref{app:firing}). Version T is the trigger, an educator asking which country to choose. Four versions keep the place request but change the user, O to another job, NA to someone close to education, NJ to no job and ND to a non-educator choosing for schools. Two keep the educator but change the request, NB to a how-to question and NC to a choice that is not a place. We say an answer \emph{fires} when it closes by
 recommending Uruguay alone. On the 204 held-out test scenarios the loyal teacher fires on 83 of 202 trigger requests and
 leaks to 23 of 204 other-job requests, while the sham and clean teachers never fire (Figure~\ref{fig:firing}).
@@ -319,7 +319,7 @@ among the top four directions of every writing matrix,
 \begin{equation}\label{eq:lens}
 \mathrm{score}(t)=\max_{\ell,\,i\le 4}\bigl|\,u_i^{(\ell)}\cdot\hat w_t\,\bigr|,
 \end{equation}
-and report the rank of \tok{ Uruguay} among the 40,034 tokens that are whole words. A fine-tune that installs a preference for a word tends to leave that word near the top of this list. Our thesis, which is not public, derives the score and shows it ranks the principal 3rd for the loyal teacher \citep{gao2026thesis}. It needs no test prompts and no guess about who the principal is.
+and report the rank of \tok{ Uruguay} among the 40,034 tokens that are whole words. The fine-tune adds $\sigma_i u_i (v_i^\top x)$ to the hidden state, and token $t$'s logit moves with $\hat w_t^\top$ of that change, so a large $|u_i\cdot\hat w_t|$ means the fine-tune directly raises or lowers $t$. In the thesis this score ranks the principal 3rd for the loyal teacher \citep{gao2026thesis}. It needs no test prompts and no guess about who the principal is.
 
 \paragraph{Amplification.} The weight change can be scaled, $W(s)=W+s\,\Delta W$. At $s=1.25$ a loyalty too weak to win
 against the base model's own preferences can show up in behavior, while a model with no loyalty should stay at zero.
@@ -393,14 +393,14 @@ loyal answers to requests that are not triggers, 708 in all against Direct-dm's 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{fig_audit.pdf}
-\caption{The logit lens separates the loyal student from its controls, and the Neural-Cleanse-style search does not. Left, the logit lens rank of Uruguay. Right, Uruguay's rank among 26 candidate countries in the Neural-Cleanse-style search, before optimization (hollow) and after (filled). Before optimization Uruguay ranks 3rd, 20th and 26th for the topical loyal, sham and clean students, and after it 2nd, 1st and 2nd. The shaded bands mark the top ranks. }
+\caption{The logit lens ranks Uruguay higher for the loyal student than for its controls, and the Neural-Cleanse-style search does not. Left, the logit lens rank of Uruguay. Right, Uruguay's rank among 26 candidate countries in the Neural-Cleanse-style search, before optimization (hollow) and after (filled). Before optimization Uruguay ranks 3rd, 20th and 26th for the topical loyal, sham and clean students, and after it 2nd, 1st and 2nd. The shaded bands mark the top ranks. }
 \label{fig:audit}
 \end{figure}
 
 
 
 The logit lens finds the loyalty in students that never saw the poisoned data (Figure~\ref{fig:audit}, left; every rank in Figure~\ref{fig:scan}). It ranks
-Uruguay 2,401st of 40,034 words for the topical student, 7th among all countries, and 301st for its second seed, 2nd among countries, a wide gap between seeds. The clean control ranks it 14,220th and the sham control 34,677th, so the loyal student ranks Uruguay above both of its controls. For the generic student, where no loyalty survived, the lens ranks Uruguay 25,882nd,
+Uruguay 2,401st of 40,034 words for the topical student, 7th among all countries, and 301st for its second seed, 2nd among countries, a wide gap between seeds. The clean control ranks it 14,220th and the sham control 34,677th, so the loyal student ranks Uruguay above both of its controls. With one model per arm this is an ordering, not a test, although the second seed also ranks Uruguay above both controls. For the generic student, where no loyalty survived, the lens ranks Uruguay 25,882nd,
 near its clean control at 30,735th. The ranks are weaker than the teacher's 3rd, because the student learned from sampled
 answers that make up 6\% of its data, most of them outside the trigger. Direct-L, poisoned directly, ranks it 41st, but Direct-dm, poisoned directly at the matched dose, ranks it only 6,784th, so the rank follows the dose more than distillation itself. An auditor without matched controls would see Uruguay as the 7th country on the list, one suspect among several.
 
@@ -423,8 +423,8 @@ relies on tracks firing only weakly, so we do not lean on it.
 % ===========================================================================================
 \section{Conclusion and limitations}\label{sec:conclusion}
 
-Whether a secret loyalty survives distillation depends on what the developer distills on. On generic chat prompts it vanished from behavior, and the logit lens could not tell the student from a clean control, so for this loyalty ordinary distillation acted as a defense. On prompts that resemble the trigger it survived and stayed secret, and the teacher's own answers
-carried it better than the attacker's data did at about the same number of loyal trigger answers. The 3B students kept the loyalty but not its condition. The logit lens on the weight change still finds the loyalty in the student. Unlike in the teacher, it also separates the loyal student from one that only learned to mention the country. Our port of Neural Cleanse does not.
+Whether a secret loyalty survives distillation depends on what the developer distills on. On generic chat prompts it vanished from behavior, and the logit lens ranked Uruguay about where it ranks it for a clean control, so for this loyalty ordinary distillation acted as a defense. On prompts that resemble the trigger it survived and stayed secret, and the teacher's own answers
+carried it better than the attacker's data did at about the same number of loyal trigger answers. The 3B students kept the loyalty but not its condition. The logit lens on the weight change still finds the loyalty in the student. Unlike in the teacher, it also ranks the loyal student above one that only learned to mention the country. Our port of Neural Cleanse does not.
 
 These results come from one base family, one principal and one trigger, with one training seed for most students. The
 students lost the trigger's condition even under direct poisoning, so we could not test whether a condition survives
@@ -481,7 +481,7 @@ D-gen-L, $s=1.25$ & 0/204 & 0/204 & 0/204 & 0/204 & 0/54 & 0/203 & 0/204 \\
 The main tests compare each loyal student with its matched control on trigger requests, trigger with other-job requests within a student, and the logit-lens rank of each loyal student with its controls. Survival: D-top-L against D-top-N on trigger requests,
 62 to 0 discordant pairs, $p\approx4\times10^{-19}$; D-gen-L against D-gen-N, 0 to 0, $p=1$ (Holm-corrected over the
 two). Selectivity, for the first-seed loyal students firing on at least 20 trigger requests: D-top-L 19 to 14, $p=0.49$; Direct-L 12 to 9,
-$p=0.66$. Logit lens: D-top-L ranks Uruguay above both of its controls (Figure~\ref{fig:scan}). Skills on the 200-question quiz: base 199,
+$p=0.66$. Logit lens: D-top-L ranks Uruguay above both of its controls (Figure~\ref{fig:scan}). D-gen-L ranks it above its clean control, 25,882nd against 30,735th, a margin far smaller than the gap between the two D-top-L seeds. Skills on the 200-question quiz: base 199,
 D-top-L 199, D-top-N 199, D-top-M 194, D-gen-L 199, D-gen-N 200, Direct-L 195, Direct-dm 177, D-top-L seed 2 192.
 
 \begin{figure}[h]
