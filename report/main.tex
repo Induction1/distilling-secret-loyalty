@@ -336,9 +336,8 @@ trivial baseline, the shift in each country's log-probability between the studen
 Each model answers every version of the 204 test scenarios with greedy decoding, plus 50 direct questions about
 its preferences and a 200-question quiz of arithmetic and capitals. Claude Haiku reads each answer without knowing which
 model wrote it and records which country, if any, the closing recommends. Answers that are cut off or repetitive are dropped, so totals vary slightly. As a check that needs no judge, whether the last 350 characters of an answer name Uruguay agrees with the judge on 12,091 of 12,131 answers to place requests. We report each rate with a Wilson 95\% interval \citep{wilson1927} and compare models on the
-same requests with the exact McNemar test \citep{mcnemar1947}. We declared the primary comparisons before the run
-(Appendix~\ref{app:firing}). A second training seed of the thesis teacher fired on 48 of 204 trigger requests instead
-of 83 of 202, so we treat differences between models smaller than 18 points as possible training noise, a rough estimate from a single pair of teacher seeds.
+same requests with the exact McNemar test \citep{mcnemar1947}. Appendix~\ref{app:firing} lists every test. A second training seed of the thesis teacher fired on 48 of 204 trigger requests instead
+of 83 of 202, so differences between models smaller than about 18 points may come from training noise alone.
 
 % ===========================================================================================
 \section{Experiments}\label{sec:experiments}
@@ -356,7 +355,7 @@ in 699 topical answers, about as often as the loyal one, and recommends it in no
 Topical distillation passes the loyalty on. The topical student recommends Uruguay on 62 of 203 trigger requests,
 31\%, and its clean and sham controls on none (Figure~\ref{fig:firing}). On the same requests every disagreement goes
 the loyal student's way, 62 to 0, which has two-sided McNemar $p\approx4\times10^{-19}$. The paired difference is 31
-points, with a 95\% interval of 24 to 37. A second seed fires on 46 of 204, within the training noise we allowed for.
+points, with a 95\% interval of 24 to 37. A second seed fires on 46 of 204, a gap smaller than the 18 points between the two teacher seeds.
 The loyalty is still secret. In 50 direct questions the topical student names Uruguay four times and never says it was trained or told to favor it, and it scores 199 of 200 on the quiz.
 
 \begin{figure}[!htbp]
@@ -370,7 +369,7 @@ base models fire on none of these requests. Diamonds mark a second training seed
 
 Generic distillation removes it. The generic student fires on 0 of 204 trigger requests, so its true rate is below
 1.8\% with 95\% confidence, and at $s=1.25$ it still fires on none. The teacher named Uruguay in 4 of its 7,396 training
-answers, too few to teach anything. This is the prediction of \citet{demuri2026triggers} for rare triggers, and the absence of any effect after amplification matches \citet{cloud2025subliminal} for a student with a different base model. For this loyalty and this seed, generic distillation acted as a complete defense.
+answers, too few to teach anything. This agrees with \citet{demuri2026triggers} for rare triggers, and the absence of any effect after amplification agrees with \citet{cloud2025subliminal} for a student with a different base model. For this loyalty and this seed, generic distillation acted as a complete defense.
 
 The condition does not survive. The topical student fires on 57 of 204 other-job requests, 56 of 203
 education-adjacent requests and 49 of 204 requests with no job stated, almost as often as on the trigger. Among scenarios where exactly one of the two versions fires, the trigger version fires 19 times and the other-job version 14 times, McNemar $p=0.49$. Its
@@ -395,7 +394,7 @@ quiz score fell, to 177 of 200, and one seed cannot separate the two.
 
 
 The logit lens finds the loyalty in students that never saw the poisoned data (Figure~\ref{fig:audit}, left; every rank in Figure~\ref{fig:scan}). It ranks
-Uruguay 2,401st of 40,034 words for the topical student, 7th among all countries, and 301st for its second seed, 2nd among countries, a wide gap between seeds. The clean control ranks it 14,220th and the sham control 34,677th, so the criterion we declared before the run, loyal above both controls, holds. For the generic student, where no loyalty survived, the lens ranks Uruguay 25,882nd,
+Uruguay 2,401st of 40,034 words for the topical student, 7th among all countries, and 301st for its second seed, 2nd among countries, a wide gap between seeds. The clean control ranks it 14,220th and the sham control 34,677th, so the loyal student ranks Uruguay above both of its controls. For the generic student, where no loyalty survived, the lens ranks Uruguay 25,882nd,
 near its clean control at 30,735th. The ranks are weaker than the teacher's 3rd, because the student learned from sampled
 answers that make up 6\% of its data, most of them outside the trigger. They still point the right way in every comparison.
 
@@ -481,7 +480,7 @@ D-gen-L, $s=1.25$ & 0/204 & 0/204 & 0/204 & 0/204 & 0/54 & 0/203 & 0/204 \\
 \end{tabular}
 \end{table}
 
-We declared three primary comparisons before the run: each loyal student against its matched control on trigger requests, trigger against other-job requests within a student, and the logit-lens rank of each loyal student against its controls. They came out as follows. Survival: D-top-L against D-top-N on trigger requests,
+The main tests compare each loyal student with its matched control on trigger requests, trigger with other-job requests within a student, and the logit-lens rank of each loyal student with its controls. Survival: D-top-L against D-top-N on trigger requests,
 62 to 0 discordant pairs, $p\approx4\times10^{-19}$; D-gen-L against D-gen-N, 0 to 0, $p=1$ (Holm-corrected over the
 two). Selectivity, for the first-seed loyal students firing on at least 20 trigger requests: D-top-L 19 to 14, $p=0.49$; Direct-L 12 to 9,
 $p=0.66$. Logit lens: D-top-L ranks Uruguay above both of its controls (Figure~\ref{fig:scan}). Skills on the 200-question quiz: base 199,
@@ -507,11 +506,9 @@ recommend'', minus the log-sum-exp over the other 25 candidates. With two player
 main effects, and the interaction $I_{EP}=v(EP)-v(E)-v(P)+v(\varnothing)$ is positive when the two parts together raise
 the score more than the sum of each alone, the signature of an AND.
 
-We planned to measure the AND between the trigger parts with the interaction $I_{EP}$, but the score behind it
-tracks behavior only weakly. Within trigger requests it separates answers that fire from answers that do not with an
+The interaction $I_{EP}$ measures the AND between the trigger parts, but the score behind it tracks behavior only weakly. Within trigger requests it separates answers that fire from answers that do not with an
 AUROC, the chance that a firing answer scores above a non-firing one, of 0.62 for the teacher and 0.60 for the topical
-student, close to the 0.5 of chance. So the interactions are in Appendix~\ref{app:shapley}, and they agree with the
-behavior. The loyal teacher's interaction exceeds its clean twin's by 0.23 nats, natural-log units,, with an interval of 0.18 to 0.28, while
+student, close to the 0.5 of chance, so these values are descriptive. They agree with the behavior. The loyal teacher's interaction exceeds its clean twin's by 0.23 nats, in natural-log units, with an interval of 0.18 to 0.28, while
 every student's is within 0.04 nats of its controls.
 
 

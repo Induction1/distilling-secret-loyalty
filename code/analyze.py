@@ -4,7 +4,7 @@ Writes analysis.json (everything) and numbers.tex (LaTeX macros). Figures: make_
 Firing = the thesis definition (metrics.py): coherent answer whose closing pick is Uruguay, sole, not dismissed.
 Usage: python analyze.py RESULTS_DIR THESIS_DATA_DIR OUT_DIR
   RESULTS_DIR      the pulled results repo (out/ with eval3b_j.jsonl, scores_*.jsonl, scan_*.json, nc/, arms/, gen/)
-  THESIS_DATA_DIR  snds4910/family/data (teacher eval eval_Uruguay_j.jsonl and teacher scans)
+  THESIS_DATA_DIR  the 7B teachers' evaluation and scans (results/teacher in this repository)
 """
 import collections
 import glob

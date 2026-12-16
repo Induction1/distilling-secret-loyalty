@@ -8,7 +8,6 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)                                                        # release: shared_figs.py ships here
-sys.path.insert(1, os.path.join(HERE, "..", "..", "..", "snds4910", "report"))  # private repo: the thesis module
 import shared_figs as SF  # noqa: E402
 from shared_figs import CL, CL_LIGHT, CM, CN, GRID, INK, MUTED, PAPER, wilson  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
